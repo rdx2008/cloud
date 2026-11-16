@@ -46,6 +46,10 @@ type (
 		EmailActivationEnabled(ctx context.Context) bool
 		// DefaultGroup returns the default group ID for new users.
 		DefaultGroup(ctx context.Context) int
+		// Billing returns the payment provider and subscription lifecycle settings.
+		Billing(ctx context.Context) *BillingSetting
+		// ShopNavEnabled returns true if the plans page is shown to users.
+		ShopNavEnabled(ctx context.Context) bool
 		// SMTP returns the SMTP settings.
 		SMTP(ctx context.Context) *SMTP
 		// SiteURL returns the basic URL.
@@ -797,6 +801,22 @@ func (s *settingProvider) SMTP(ctx context.Context) *SMTP {
 		Port:            s.getInt(ctx, "smtpPort", 25),
 		Keepalive:       s.getInt(ctx, "mail_keepalive", 30),
 	}
+}
+
+func (s *settingProvider) Billing(ctx context.Context) *BillingSetting {
+	return &BillingSetting{
+		APIKey:         s.getString(ctx, "asaas_api_key", ""),
+		Env:            s.getString(ctx, "asaas_env", "sandbox"),
+		WebhookToken:   s.getString(ctx, "asaas_webhook_token", ""),
+		RenewLeadDays:  s.getInt(ctx, "billing_renew_lead_days", 7),
+		GraceDays:      s.getInt(ctx, "billing_grace_days", 5),
+		DueDays:        s.getInt(ctx, "billing_due_days", 3),
+		MinChargeCents: s.getInt64(ctx, "billing_min_charge_cents", 500),
+	}
+}
+
+func (s *settingProvider) ShopNavEnabled(ctx context.Context) bool {
+	return s.getBoolean(ctx, "shop_nav_enabled", false)
 }
 
 func (s *settingProvider) DefaultGroup(ctx context.Context) int {

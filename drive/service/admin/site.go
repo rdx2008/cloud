@@ -200,7 +200,7 @@ func (s *GetSettingService) GetSetting(c *gin.Context) (map[string]string, error
 		return nil, serializer.NewError(serializer.CodeDBError, "Failed to get settings", err)
 	}
 
-	return res, nil
+	return maskSettings(res), nil
 }
 
 type (
@@ -275,6 +275,11 @@ var (
 )
 
 func (s *SetSettingService) SetSetting(c *gin.Context) (map[string]string, error) {
+	s.Settings = filterMaskedWrites(s.Settings)
+	if len(s.Settings) == 0 {
+		return s.Settings, nil
+	}
+
 	dep := dependency.FromContext(c)
 	kv := dep.KV()
 	settingClient := dep.SettingClient()

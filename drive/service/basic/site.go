@@ -26,6 +26,7 @@ type SiteConfig struct {
 	LogoLight      string                  `json:"logo_light,omitempty"`
 	CustomNavItems []setting.CustomNavItem `json:"custom_nav_items,omitempty"`
 	CustomHTML     *setting.CustomHTML     `json:"custom_html,omitempty"`
+	ShopNavEnabled bool                    `json:"shop_nav_enabled,omitempty"`
 
 	// Login Section
 	LoginCaptcha     bool                `json:"login_captcha,omitempty"`
@@ -208,6 +209,7 @@ func (s *GetSettingService) GetSiteConfig(c *gin.Context) (*SiteConfig, error) {
 		AppPromotion:    appSetting.Promotion,
 		CustomNavItems:  customNavItems,
 		CustomHTML:      customHTML,
+		ShopNavEnabled:  settings.ShopNavEnabled(c),
 	}, nil
 }
 

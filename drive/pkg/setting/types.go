@@ -111,7 +111,19 @@ var (
 	CronTypeEntityCollect    = CronType("entity_collect")
 	CronTypeTrashBinCollect  = CronType("trash_bin_collect")
 	CronTypeOauthCredRefresh = CronType("oauth_cred_refresh")
+	CronTypeBilling          = CronType("billing")
 )
+
+// BillingSetting holds the payment provider credentials and the subscription lifecycle knobs.
+type BillingSetting struct {
+	APIKey         string
+	Env            string // "sandbox" or "production"
+	WebhookToken   string
+	RenewLeadDays  int
+	GraceDays      int
+	DueDays        int
+	MinChargeCents int64
+}
 
 type Theme struct {
 	Themes       string
