@@ -48,7 +48,8 @@ func (s *service) issueRenewals(ctx context.Context, now time.Time, cfg *setting
 // the user already has a pending order, when an invoice was already issued for this expiry, or when
 // the plan or period was retired.
 func (s *service) issueRenewal(ctx context.Context, u *ent.User, now time.Time, cfg *setting.BillingSetting) error {
-	if u.PlanID == nil || u.PlanOrderID == nil || u.PlanExpiresAt == nil || u.AsaasCustomerID == "" {
+	customerID := providerCustomerID(cfg.Env, u.AsaasCustomerID)
+	if u.PlanID == nil || u.PlanOrderID == nil || u.PlanExpiresAt == nil || customerID == "" {
 		return nil
 	}
 	expiry := *u.PlanExpiresAt
@@ -57,17 +58,6 @@ func (s *service) issueRenewal(ctx context.Context, u *ent.User, now time.Time, 
 	if err != nil || pending != nil {
 		return err
 	}
-	history, err := s.d.Orders.ListByUser(ctx, u.ID)
-	if err != nil {
-		return err
-	}
-	for _, o := range history {
-		// Invoices issued for this expiry are due on or after it; paid renewals moved the expiry forward.
-		if o.Kind == order.KindRenewal && !o.DueDate.Before(expiry) {
-			return nil
-		}
-	}
-
 	current, err := s.d.Orders.GetByID(ctx, *u.PlanOrderID)
 	if err != nil {
 		return err
@@ -80,7 +70,8 @@ func (s *service) issueRenewal(ctx context.Context, u *ent.User, now time.Time, 
 		return err
 	}
 
-	due := expiry
+	// The invoice stays payable through the grace period.
+	due := expiry.Add(time.Duration(cfg.GraceDays) * oneDay)
 	if earliest := now.Add(time.Duration(cfg.DueDays) * oneDay); due.Before(earliest) {
 		due = earliest
 	}
@@ -92,7 +83,7 @@ func (s *service) issueRenewal(ctx context.Context, u *ent.User, now time.Time, 
 		return err
 	}
 	charge, err := s.d.Provider.CreateCharge(ctx, payment.ChargeRequest{
-		CustomerID:  u.AsaasCustomerID,
+		CustomerID:  customerID,
 		AmountCents: period.PriceCents,
 		DueDate:     due,
 		Description: fmt.Sprintf("Renovação do plano %s (%d meses)", plan.Name, period.Months),
@@ -112,7 +103,8 @@ func (s *service) issueRenewal(ctx context.Context, u *ent.User, now time.Time, 
 }
 
 func (s *service) expirePending(ctx context.Context, now time.Time) error {
-	expired, err := s.d.Orders.ExpirePendingBefore(ctx, now)
+	// One day of slack: an invoice is not killed on the very day it falls due.
+	expired, err := s.d.Orders.ExpirePendingBefore(ctx, now.Add(-oneDay))
 	if err != nil {
 		return fmt.Errorf("failed to expire pending orders: %w", err)
 	}

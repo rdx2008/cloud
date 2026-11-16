@@ -100,7 +100,7 @@ func newEnv(t *testing.T) *env {
 		Orders:   inventory.NewOrderClient(db, conf.SQLite3DB),
 		Provider: e.provider,
 		Settings: fakeSettings{
-			billing:      setting.BillingSetting{RenewLeadDays: 7, GraceDays: 5, DueDays: 3, MinChargeCents: 500},
+			billing:      setting.BillingSetting{Env: "sandbox", RenewLeadDays: 7, GraceDays: 5, DueDays: 3, MinChargeCents: 500},
 			defaultGroup: e.free.ID,
 		},
 		Mail: func(ctx context.Context, to, subject, body string) error {

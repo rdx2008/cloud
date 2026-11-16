@@ -34,6 +34,12 @@ type Event struct {
 	ExternalRef string
 }
 
+// RejectedError means the provider refused the request because of what the customer sent
+// (an invalid phone number, a CPF it does not accept...). Message is safe to show to the customer.
+type RejectedError struct{ Message string }
+
+func (e *RejectedError) Error() string { return "payment: rejected: " + e.Message }
+
 // ErrUnauthorized is returned by ParseWebhook when the webhook token does not match.
 var ErrUnauthorized = errors.New("payment: webhook unauthorized")
 

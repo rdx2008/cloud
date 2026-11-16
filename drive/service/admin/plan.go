@@ -8,6 +8,7 @@ import (
 	"github.com/cloudreve/Cloudreve/v4/application/dependency"
 	"github.com/cloudreve/Cloudreve/v4/ent"
 	"github.com/cloudreve/Cloudreve/v4/inventory"
+	"github.com/cloudreve/Cloudreve/v4/inventory/types"
 	"github.com/cloudreve/Cloudreve/v4/pkg/serializer"
 	billingsvc "github.com/cloudreve/Cloudreve/v4/service/billing"
 	"github.com/gin-gonic/gin"
@@ -42,6 +43,22 @@ type (
 	DeletePlanParamCtx struct{}
 )
 
+// groupUsedByPlans reports whether any plan hands out the group.
+func groupUsedByPlans(plans []*ent.Plan, groupID int) bool {
+	for _, p := range plans {
+		if p.GroupID == groupID {
+			return true
+		}
+	}
+	return false
+}
+
+// planGroupChangeBlocked reports whether changing an existing plan to another group would strand its
+// subscribers in the old one.
+func planGroupChangeBlocked(existing *ent.Plan, newGroupID, subscribers int) bool {
+	return existing != nil && existing.GroupID != newGroupID && subscribers > 0
+}
+
 // validate checks what the API accepts for a plan: a name, an existing group, and periods with a
 // sane duration, a price the payment provider can charge, and no repeated duration.
 func (s *UpsertPlanService) validate(ctx context.Context, groups inventory.GroupClient, minChargeCents int64) error {
@@ -49,8 +66,13 @@ func (s *UpsertPlanService) validate(ctx context.Context, groups inventory.Group
 	if strings.TrimSpace(p.Name) == "" {
 		return serializer.NewError(serializer.CodeParamErr, "Plan name is required", nil)
 	}
-	if _, err := groups.GetByID(ctx, p.GroupID); err != nil {
+	group, err := groups.GetByID(ctx, p.GroupID)
+	if err != nil {
 		return serializer.NewError(serializer.CodeParamErr, "Group does not exist", err)
+	}
+	// A plan hands its group to buyers: it must never be the administrator or the anonymous group.
+	if group.ID == inventory.AnonymousGroupID || (group.Permissions != nil && group.Permissions.Enabled(int(types.GroupPermissionIsAdmin))) {
+		return serializer.NewError(serializer.CodeParamErr, "This group cannot be used by a plan", nil)
 	}
 	seen := make(map[int]struct{}, len(p.Periods))
 	for _, per := range p.Periods {
@@ -73,6 +95,19 @@ func (s *UpsertPlanService) Upsert(c *gin.Context) (*billingsvc.PlanResponse, er
 	min := dep.SettingProvider().Billing(c).MinChargeCents
 	if err := s.validate(c, dep.GroupClient(), min); err != nil {
 		return nil, err
+	}
+	if s.Plan.ID > 0 {
+		existing, err := dep.PlanClient().Get(c, s.Plan.ID)
+		if err != nil {
+			return nil, serializer.NewError(serializer.CodeNotFound, "Plan not found", err)
+		}
+		subscribers, err := dep.PlanClient().CountUsers(c, s.Plan.ID)
+		if err != nil {
+			return nil, serializer.NewError(serializer.CodeDBError, "Failed to count subscribers", err)
+		}
+		if planGroupChangeBlocked(existing, s.Plan.GroupID, subscribers) {
+			return nil, serializer.NewError(serializer.CodeParamErr, "The group of a plan with subscribers cannot be changed", nil)
+		}
 	}
 
 	plan := &ent.Plan{

@@ -5,6 +5,7 @@ import (
 	"net/http"
 
 	"github.com/cloudreve/Cloudreve/v4/application/dependency"
+	"github.com/cloudreve/Cloudreve/v4/pkg/billing"
 	"github.com/cloudreve/Cloudreve/v4/pkg/payment"
 	"github.com/gin-gonic/gin"
 )
@@ -25,6 +26,13 @@ func AsaasWebhook(c *gin.Context) {
 	}
 
 	if err := dep.BillingService(c).HandleEvent(c, ev); err != nil {
+		if errors.Is(err, billing.ErrUnrecoverable) {
+			// Retrying cannot help and repeated failures make the provider pause the webhook for everyone:
+			// answer success and leave the error in the log for the administrator.
+			dep.Logger().Error("Payment event %q for charge %q cannot be applied and needs manual attention: %s", ev.Type, ev.ChargeID, err)
+			c.JSON(http.StatusOK, gin.H{})
+			return
+		}
 		dep.Logger().Error("Failed to process payment event %q for charge %q: %s", ev.Type, ev.ChargeID, err)
 		c.AbortWithStatus(http.StatusInternalServerError)
 		return

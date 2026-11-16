@@ -105,6 +105,11 @@ const CheckoutDialog = ({ open, plan, period, me, onClose, onDone }: CheckoutDia
                 {quote.credit_cents > 0 && row(t("billing.quoteCredit"), `- ${formatBRL(quote.credit_cents)}`)}
                 {row(t("billing.quoteTotal"), formatBRL(quote.charge_cents), true)}
                 {quote.free && <Typography color="success.main">{t("billing.quoteFree")}</Typography>}
+                {quote.forfeited_cents > 0 && (
+                  <Typography color="warning.main">
+                    {t("billing.quoteForfeit", { value: formatBRL(quote.forfeited_cents) })}
+                  </Typography>
+                )}
               </Stack>
             )}
             {quote && !quote.free && (

@@ -1235,6 +1235,7 @@
     "dueOn": "Vence em {{date}}",
     "colDate": "Data",
     "colInvoice": "Fatura",
-    "colStatus": "Situação"
+    "colStatus": "Situação",
+    "quoteForfeit": "Atenção: o plano atual vale {{value}} a mais do que este plano, e essa diferença será perdida na troca."
   }
 }

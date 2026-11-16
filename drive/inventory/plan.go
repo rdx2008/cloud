@@ -5,6 +5,7 @@ import (
 	"fmt"
 
 	"github.com/cloudreve/Cloudreve/v4/ent"
+	"github.com/cloudreve/Cloudreve/v4/ent/order"
 	"github.com/cloudreve/Cloudreve/v4/ent/plan"
 	"github.com/cloudreve/Cloudreve/v4/ent/planperiod"
 	"github.com/cloudreve/Cloudreve/v4/ent/user"
@@ -24,8 +25,10 @@ type (
 		// Upsert creates (ID == 0) or updates a plan and synchronizes its periods: periods with an ID
 		// are updated, periods without one are created, and existing periods not listed are removed.
 		Upsert(ctx context.Context, p *ent.Plan, periods []*ent.PlanPeriod) (*ent.Plan, error)
-		// Delete removes a plan; it fails while any user is still on it.
+		// Delete removes a plan; it fails while any user is on it or an invoice for it is still payable.
 		Delete(ctx context.Context, id int) error
+		// CountUsers returns how many users are currently on the plan.
+		CountUsers(ctx context.Context, id int) (int, error)
 	}
 )
 
@@ -139,6 +142,10 @@ func (c *planClient) Upsert(ctx context.Context, p *ent.Plan, periods []*ent.Pla
 	return c.Get(ctx, saved.ID)
 }
 
+func (c *planClient) CountUsers(ctx context.Context, id int) (int, error) {
+	return c.client.User.Query().Where(user.PlanID(id)).Count(ctx)
+}
+
 func (c *planClient) Delete(ctx context.Context, id int) error {
 	inUse, err := c.client.User.Query().Where(user.PlanID(id)).Count(ctx)
 	if err != nil {
@@ -146,6 +153,13 @@ func (c *planClient) Delete(ctx context.Context, id int) error {
 	}
 	if inUse > 0 {
 		return fmt.Errorf("plan is in use by %d users", inUse)
+	}
+	payable, err := c.client.Order.Query().Where(order.PlanID(id), order.StatusEQ(order.StatusPending)).Count(ctx)
+	if err != nil {
+		return err
+	}
+	if payable > 0 {
+		return fmt.Errorf("plan has %d invoices waiting for payment", payable)
 	}
 
 	periods, err := c.client.PlanPeriod.Query().Where(planperiod.PlanID(id)).All(ctx)

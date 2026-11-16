@@ -1041,6 +1041,7 @@
     "dueOn": "Due on {{date}}",
     "colDate": "Date",
     "colInvoice": "Invoice",
-    "colStatus": "Status"
+    "colStatus": "Status",
+    "quoteForfeit": "Heads up: your current plan is worth {{value}} more than this one, and that difference is lost when you switch."
   }
 }

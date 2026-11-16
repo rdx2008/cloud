@@ -17,6 +17,13 @@ var (
 	ErrPlanUnavailable = errors.New("billing: plan or period unavailable")
 	// ErrInvalidTaxID means the CPF/CNPJ failed validation.
 	ErrInvalidTaxID = errors.New("billing: invalid tax id")
+	// ErrInvalidPhone means the phone number failed validation.
+	ErrInvalidPhone = errors.New("billing: invalid phone")
+	// ErrAdminUser means administrators cannot buy plans: the plan group would replace their admin group.
+	ErrAdminUser = errors.New("billing: administrators cannot buy plans")
+	// ErrUnrecoverable marks a failure that retrying can never fix (the order, plan, group or user is gone).
+	// Webhook handlers answer success for it instead of asking the provider to retry forever.
+	ErrUnrecoverable = errors.New("billing: unrecoverable")
 )
 
 // Deps are the collaborators of the billing service.
@@ -42,6 +49,8 @@ type Quote struct {
 	ChargeCents int64
 	Free        bool
 	Kind        order.Kind
+	// ForfeitedCents is credit that exceeds the new price and is lost by the change.
+	ForfeitedCents int64
 }
 
 // CheckoutRequest is what the user submits to buy a plan period.

@@ -79,6 +79,15 @@ func (service *SingleGroupService) Delete(c *gin.Context) error {
 		return serializer.NewError(serializer.CodeGroupUsedByUser, strconv.Itoa(users), nil)
 	}
 
+	// A plan that hands out this group would move its next buyer into a deleted group.
+	plans, err := dep.PlanClient().ListAll(c)
+	if err != nil {
+		return serializer.NewError(serializer.CodeDBError, "Failed to list plans", err)
+	}
+	if groupUsedByPlans(plans, int(service.ID)) {
+		return serializer.NewError(serializer.CodeParamErr, "Group is used by a plan", nil)
+	}
+
 	err = groupClient.Delete(c, service.ID)
 	if err != nil {
 		return serializer.NewError(serializer.CodeDBError, "Failed to delete group", err)

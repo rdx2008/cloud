@@ -16,7 +16,7 @@ func subscriber(e *env, endsIn time.Duration) (*ent.User, *ent.Plan, *ent.PlanPe
 	g := e.group("Pro")
 	p, per := e.plan("Básico", g.ID, [2]int64{1, 10000})
 	u := e.user("a@example.com", e.free.ID)
-	u, err := e.db.User.UpdateOne(u).SetAsaasCustomerID("cus_a").Save(e.ctx)
+	u, err := e.db.User.UpdateOne(u).SetAsaasCustomerID("sandbox:cus_a").Save(e.ctx)
 	require.NoError(e.t, err)
 	end := e.now.Add(endsIn)
 	u = e.onPlan(u, p, per[0], end.AddDate(0, -1, 0), end, 10000)
@@ -44,7 +44,7 @@ func TestLifecycleIssuesOneRenewalInvoiceInsideTheWindow(t *testing.T) {
 	require.Equal(t, p.ID, inv.PlanID)
 	require.Equal(t, per.ID, inv.PeriodID)
 	require.Equal(t, int64(10000), inv.AmountCents)
-	require.Equal(t, e.now.Add(6*oneDay), inv.DueDate, "vence na data de expiração do plano")
+	require.Equal(t, e.now.Add(6*oneDay).Add(5*oneDay), inv.DueDate, "vence ao fim da tolerância")
 	require.NotNil(t, inv.AsaasPaymentID)
 
 	require.Len(t, e.provider.charges, 1)
@@ -60,7 +60,7 @@ func TestLifecycleIssuesOneRenewalInvoiceInsideTheWindow(t *testing.T) {
 	require.Len(t, e.mails, 1)
 }
 
-func TestLifecycleDoesNotReissueAfterTheInvoiceWasCancelled(t *testing.T) {
+func TestLifecycleReissuesWhenThePreviousInvoiceWasCancelled(t *testing.T) {
 	e := newEnv(t)
 	u, _, _, _ := subscriber(e, 6*oneDay)
 	require.NoError(t, e.svc.RunLifecycle(e.ctx))
@@ -70,7 +70,7 @@ func TestLifecycleDoesNotReissueAfterTheInvoiceWasCancelled(t *testing.T) {
 	require.NoError(t, err)
 	require.NoError(t, e.svc.RunLifecycle(e.ctx))
 
-	require.Len(t, e.orders(u), n, "uma fatura de renovação por vencimento")
+	require.Len(t, e.orders(u), n+1, "fatura cancelada (por troca de plano) não deixa o cliente sem cobrança")
 }
 
 func TestLifecycleOutsideWindowDoesNothing(t *testing.T) {
@@ -159,7 +159,7 @@ func TestLifecycleExpiresPendingOrdersAndCancelsTheCharge(t *testing.T) {
 	p, per := e.plan("Básico", g.ID, [2]int64{1, 10000})
 	u := e.user("a@example.com", e.free.ID)
 	late := e.pending(u, p, per[0], order.KindNew)
-	_, err := e.db.Order.UpdateOneID(late.ID).SetDueDate(e.now.Add(-time.Hour)).SetAsaasPaymentID("pay_old").Save(e.ctx)
+	_, err := e.db.Order.UpdateOneID(late.ID).SetDueDate(e.now.Add(-25 * time.Hour)).SetAsaasPaymentID("pay_old").Save(e.ctx)
 	require.NoError(t, err)
 
 	require.NoError(t, e.svc.RunLifecycle(e.ctx))

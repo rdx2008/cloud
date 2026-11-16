@@ -61,6 +61,7 @@ export interface QuoteDto {
   charge_cents: number;
   free: boolean;
   kind: OrderKind;
+  forfeited_cents: number;
 }
 
 export interface CheckoutRequest {

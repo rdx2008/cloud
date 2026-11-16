@@ -129,7 +129,7 @@ func TestCheckoutCreatesOrderAndCharge(t *testing.T) {
 	got := e.reload(u)
 	require.Equal(t, "52998224725", got.TaxID)
 	require.Equal(t, "11999998888", got.Phone)
-	require.Equal(t, "cus_1", got.AsaasCustomerID)
+	require.Equal(t, "sandbox:cus_1", got.AsaasCustomerID)
 	require.Equal(t, e.free.ID, got.GroupUsers)
 	require.Nil(t, got.PlanID)
 	require.Equal(t, "Maria Silva", e.provider.customers[0].Name)
@@ -182,7 +182,7 @@ func TestCheckoutUsesStoredTaxIDWhenRequestOmitsIt(t *testing.T) {
 	g := e.group("Pro")
 	p, per := e.plan("Básico", g.ID, [2]int64{1, 10000})
 	u := e.user("a@example.com", e.free.ID)
-	u, err := e.db.User.UpdateOne(u).SetTaxID("52998224725").SetAsaasCustomerID("cus_old").Save(e.ctx)
+	u, err := e.db.User.UpdateOne(u).SetTaxID("52998224725").SetAsaasCustomerID("sandbox:cus_old").Save(e.ctx)
 	require.NoError(t, err)
 
 	_, err = e.svc.Checkout(e.ctx, u, CheckoutRequest{PlanID: p.ID, PeriodID: per[0].ID})

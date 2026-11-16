@@ -9,6 +9,7 @@ import (
 	"github.com/cloudreve/Cloudreve/v4/ent"
 	"github.com/cloudreve/Cloudreve/v4/inventory"
 	"github.com/cloudreve/Cloudreve/v4/pkg/billing"
+	"github.com/cloudreve/Cloudreve/v4/pkg/payment"
 	"github.com/cloudreve/Cloudreve/v4/pkg/serializer"
 	"github.com/gin-gonic/gin"
 )
@@ -26,6 +27,8 @@ type (
 		ChargeCents int64  `json:"charge_cents"`
 		Free        bool   `json:"free"`
 		Kind        string `json:"kind"`
+		// ForfeitedCents is credit above the new price that the change would lose.
+		ForfeitedCents int64 `json:"forfeited_cents"`
 	}
 
 	CheckoutService struct {
@@ -73,8 +76,16 @@ func mapBillingError(err error) error {
 	switch {
 	case errors.Is(err, billing.ErrInvalidTaxID):
 		return serializer.NewError(serializer.CodeParamErr, "Invalid CPF/CNPJ", err)
+	case errors.Is(err, billing.ErrInvalidPhone):
+		return serializer.NewError(serializer.CodeParamErr, "Invalid phone number", err)
+	case errors.Is(err, billing.ErrAdminUser):
+		return serializer.NewError(serializer.CodeNoPermissionErr, "Administrators cannot buy plans", err)
 	case errors.Is(err, billing.ErrPlanUnavailable):
 		return serializer.NewError(serializer.CodeNotFound, "Plan is not available", err)
+	}
+	var rejected *payment.RejectedError
+	if errors.As(err, &rejected) {
+		return serializer.NewError(serializer.CodeParamErr, rejected.Message, err)
 	}
 	return serializer.NewError(serializer.CodeInternalSetting, "Failed to process the request", err)
 }
@@ -131,10 +142,14 @@ func (s *QuoteService) Quote(c *gin.Context) (*QuoteResponse, error) {
 	if err != nil {
 		return nil, mapBillingError(err)
 	}
+	return newQuoteResponse(q), nil
+}
+
+func newQuoteResponse(q *billing.Quote) *QuoteResponse {
 	return &QuoteResponse{
 		PriceCents: q.PriceCents, CreditCents: q.CreditCents, ChargeCents: q.ChargeCents,
-		Free: q.Free, Kind: string(q.Kind),
-	}, nil
+		Free: q.Free, Kind: string(q.Kind), ForfeitedCents: q.ForfeitedCents,
+	}
 }
 
 func (s *CheckoutService) Checkout(c *gin.Context) (*CheckoutResponse, error) {

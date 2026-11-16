@@ -8,6 +8,7 @@ import (
 	"github.com/cloudreve/Cloudreve/v4/ent"
 	"github.com/cloudreve/Cloudreve/v4/ent/order"
 	"github.com/cloudreve/Cloudreve/v4/inventory"
+	"github.com/cloudreve/Cloudreve/v4/inventory/types"
 	"github.com/cloudreve/Cloudreve/v4/pkg/payment"
 )
 
@@ -54,19 +55,44 @@ func (s *service) Quote(ctx context.Context, u *ent.User, planID, periodID int) 
 	if applied < 0 {
 		applied = 0
 	}
-	return &Quote{PriceCents: price, CreditCents: applied, ChargeCents: charge, Free: free, Kind: kind}, nil
+	var forfeited int64
+	if credit > price {
+		forfeited = credit - price
+	}
+	return &Quote{PriceCents: price, CreditCents: applied, ChargeCents: charge, Free: free, Kind: kind, ForfeitedCents: forfeited}, nil
 }
 
-// currentCredit is the value of what is left of the user's current paid period.
+// currentCredit is the value of what is left of everything the user prepaid on the current plan:
+// the paid orders back to (and including) the one that started this stay on the plan, so early
+// renewals count too. Orders of other plans, refunded and unpaid ones do not.
 func (s *service) currentCredit(ctx context.Context, u *ent.User, now time.Time) int64 {
-	if u.PlanOrderID == nil {
+	if u.PlanID == nil {
 		return 0
 	}
-	o, err := s.d.Orders.GetByID(ctx, *u.PlanOrderID)
-	if err != nil || o.Status != order.StatusPaid || o.PeriodStart == nil || o.PeriodEnd == nil {
+	orders, err := s.d.Orders.ListByUser(ctx, u.ID) // newest first
+	if err != nil {
 		return 0
 	}
-	return ProrationCredit(o.AmountCents+o.CreditCents, *o.PeriodStart, *o.PeriodEnd, now)
+	var total int64
+	for _, o := range orders {
+		if o.Status != order.StatusPaid || o.PlanID != *u.PlanID || o.PeriodStart == nil || o.PeriodEnd == nil {
+			continue
+		}
+		total += ProrationCredit(o.AmountCents+o.CreditCents, *o.PeriodStart, *o.PeriodEnd, now)
+		if o.Kind != order.KindRenewal {
+			break
+		}
+	}
+	return total
+}
+
+// isAdministrator reports whether the user belongs to a group with administrator permission.
+func (s *service) isAdministrator(ctx context.Context, u *ent.User) (bool, error) {
+	g, err := s.d.Groups.GetByID(ctx, u.GroupUsers)
+	if err != nil {
+		return false, fmt.Errorf("failed to load user group: %w", err)
+	}
+	return g.Permissions != nil && g.Permissions.Enabled(int(types.GroupPermissionIsAdmin)), nil
 }
 
 func (s *service) Checkout(ctx context.Context, u *ent.User, r CheckoutRequest) (*CheckoutResult, error) {
@@ -78,12 +104,21 @@ func (s *service) Checkout(ctx context.Context, u *ent.User, r CheckoutRequest) 
 	if !ok {
 		return nil, ErrInvalidTaxID
 	}
-	name, phone := r.Name, r.Phone
+	name, phoneInput := r.Name, r.Phone
 	if name == "" {
 		name = u.Nick
 	}
-	if phone == "" {
-		phone = u.Phone
+	if phoneInput == "" {
+		phoneInput = u.Phone
+	}
+	phone, ok := NormalizePhone(phoneInput)
+	if !ok {
+		return nil, ErrInvalidPhone
+	}
+	if admin, err := s.isAdministrator(ctx, u); err != nil {
+		return nil, err
+	} else if admin {
+		return nil, ErrAdminUser
 	}
 
 	plan, per, err := s.plan(ctx, r.PlanID, r.PeriodID)
@@ -118,7 +153,7 @@ func (s *service) Checkout(ctx context.Context, u *ent.User, r CheckoutRequest) 
 		return &CheckoutResult{OrderID: o.ID, Free: true}, nil
 	}
 
-	customerID := u.AsaasCustomerID
+	customerID := providerCustomerID(cfg.Env, u.AsaasCustomerID)
 	if customerID == "" {
 		customerID, err = s.d.Provider.EnsureCustomer(ctx, payment.Customer{
 			Name: name, TaxID: taxID, Email: u.Email, Phone: phone,
@@ -128,7 +163,7 @@ func (s *service) Checkout(ctx context.Context, u *ent.User, r CheckoutRequest) 
 			return nil, fmt.Errorf("failed to create customer: %w", err)
 		}
 	}
-	if _, err := s.d.Users.SetBilling(ctx, u.ID, taxID, phone, customerID); err != nil {
+	if _, err := s.d.Users.SetBilling(ctx, u.ID, taxID, phone, customerKey(cfg.Env, customerID)); err != nil {
 		s.abandon(ctx, o.ID)
 		return nil, fmt.Errorf("failed to save billing data: %w", err)
 	}

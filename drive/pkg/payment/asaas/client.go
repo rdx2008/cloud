@@ -88,7 +88,13 @@ func (c *Client) do(ctx context.Context, method, path string, in, out any) error
 			for _, e := range ae.Errors {
 				msgs = append(msgs, e.Description)
 			}
-			return fmt.Errorf("asaas: %s (HTTP %d)", strings.Join(msgs, "; "), resp.StatusCode)
+			joined := strings.Join(msgs, "; ")
+			// Validation problems (HTTP 4xx other than credentials) are about what the customer sent.
+			if resp.StatusCode >= 400 && resp.StatusCode < 500 &&
+				resp.StatusCode != http.StatusUnauthorized && resp.StatusCode != http.StatusForbidden {
+				return &payment.RejectedError{Message: joined}
+			}
+			return fmt.Errorf("asaas: %s (HTTP %d)", joined, resp.StatusCode)
 		}
 		return fmt.Errorf("asaas: HTTP %d", resp.StatusCode)
 	}
