@@ -168,6 +168,104 @@ func (uc *UserCreate) SetGroupUsers(i int) *UserCreate {
 	return uc
 }
 
+// SetPlanID sets the "plan_id" field.
+func (uc *UserCreate) SetPlanID(i int) *UserCreate {
+	uc.mutation.SetPlanID(i)
+	return uc
+}
+
+// SetNillablePlanID sets the "plan_id" field if the given value is not nil.
+func (uc *UserCreate) SetNillablePlanID(i *int) *UserCreate {
+	if i != nil {
+		uc.SetPlanID(*i)
+	}
+	return uc
+}
+
+// SetPlanOrderID sets the "plan_order_id" field.
+func (uc *UserCreate) SetPlanOrderID(i int) *UserCreate {
+	uc.mutation.SetPlanOrderID(i)
+	return uc
+}
+
+// SetNillablePlanOrderID sets the "plan_order_id" field if the given value is not nil.
+func (uc *UserCreate) SetNillablePlanOrderID(i *int) *UserCreate {
+	if i != nil {
+		uc.SetPlanOrderID(*i)
+	}
+	return uc
+}
+
+// SetPlanExpiresAt sets the "plan_expires_at" field.
+func (uc *UserCreate) SetPlanExpiresAt(t time.Time) *UserCreate {
+	uc.mutation.SetPlanExpiresAt(t)
+	return uc
+}
+
+// SetNillablePlanExpiresAt sets the "plan_expires_at" field if the given value is not nil.
+func (uc *UserCreate) SetNillablePlanExpiresAt(t *time.Time) *UserCreate {
+	if t != nil {
+		uc.SetPlanExpiresAt(*t)
+	}
+	return uc
+}
+
+// SetPreviousGroupID sets the "previous_group_id" field.
+func (uc *UserCreate) SetPreviousGroupID(i int) *UserCreate {
+	uc.mutation.SetPreviousGroupID(i)
+	return uc
+}
+
+// SetNillablePreviousGroupID sets the "previous_group_id" field if the given value is not nil.
+func (uc *UserCreate) SetNillablePreviousGroupID(i *int) *UserCreate {
+	if i != nil {
+		uc.SetPreviousGroupID(*i)
+	}
+	return uc
+}
+
+// SetTaxID sets the "tax_id" field.
+func (uc *UserCreate) SetTaxID(s string) *UserCreate {
+	uc.mutation.SetTaxID(s)
+	return uc
+}
+
+// SetNillableTaxID sets the "tax_id" field if the given value is not nil.
+func (uc *UserCreate) SetNillableTaxID(s *string) *UserCreate {
+	if s != nil {
+		uc.SetTaxID(*s)
+	}
+	return uc
+}
+
+// SetPhone sets the "phone" field.
+func (uc *UserCreate) SetPhone(s string) *UserCreate {
+	uc.mutation.SetPhone(s)
+	return uc
+}
+
+// SetNillablePhone sets the "phone" field if the given value is not nil.
+func (uc *UserCreate) SetNillablePhone(s *string) *UserCreate {
+	if s != nil {
+		uc.SetPhone(*s)
+	}
+	return uc
+}
+
+// SetAsaasCustomerID sets the "asaas_customer_id" field.
+func (uc *UserCreate) SetAsaasCustomerID(s string) *UserCreate {
+	uc.mutation.SetAsaasCustomerID(s)
+	return uc
+}
+
+// SetNillableAsaasCustomerID sets the "asaas_customer_id" field if the given value is not nil.
+func (uc *UserCreate) SetNillableAsaasCustomerID(s *string) *UserCreate {
+	if s != nil {
+		uc.SetAsaasCustomerID(*s)
+	}
+	return uc
+}
+
 // SetGroupID sets the "group" edge to the Group entity by ID.
 func (uc *UserCreate) SetGroupID(id int) *UserCreate {
 	uc.mutation.SetGroupID(id)
@@ -483,6 +581,34 @@ func (uc *UserCreate) createSpec() (*User, *sqlgraph.CreateSpec) {
 	if value, ok := uc.mutation.Settings(); ok {
 		_spec.SetField(user.FieldSettings, field.TypeJSON, value)
 		_node.Settings = value
+	}
+	if value, ok := uc.mutation.PlanID(); ok {
+		_spec.SetField(user.FieldPlanID, field.TypeInt, value)
+		_node.PlanID = &value
+	}
+	if value, ok := uc.mutation.PlanOrderID(); ok {
+		_spec.SetField(user.FieldPlanOrderID, field.TypeInt, value)
+		_node.PlanOrderID = &value
+	}
+	if value, ok := uc.mutation.PlanExpiresAt(); ok {
+		_spec.SetField(user.FieldPlanExpiresAt, field.TypeTime, value)
+		_node.PlanExpiresAt = &value
+	}
+	if value, ok := uc.mutation.PreviousGroupID(); ok {
+		_spec.SetField(user.FieldPreviousGroupID, field.TypeInt, value)
+		_node.PreviousGroupID = &value
+	}
+	if value, ok := uc.mutation.TaxID(); ok {
+		_spec.SetField(user.FieldTaxID, field.TypeString, value)
+		_node.TaxID = value
+	}
+	if value, ok := uc.mutation.Phone(); ok {
+		_spec.SetField(user.FieldPhone, field.TypeString, value)
+		_node.Phone = value
+	}
+	if value, ok := uc.mutation.AsaasCustomerID(); ok {
+		_spec.SetField(user.FieldAsaasCustomerID, field.TypeString, value)
+		_node.AsaasCustomerID = value
 	}
 	if nodes := uc.mutation.GroupIDs(); len(nodes) > 0 {
 		edge := &sqlgraph.EdgeSpec{
@@ -849,6 +975,150 @@ func (u *UserUpsert) UpdateGroupUsers() *UserUpsert {
 	return u
 }
 
+// SetPlanID sets the "plan_id" field.
+func (u *UserUpsert) SetPlanID(v int) *UserUpsert {
+	u.Set(user.FieldPlanID, v)
+	return u
+}
+
+// UpdatePlanID sets the "plan_id" field to the value that was provided on create.
+func (u *UserUpsert) UpdatePlanID() *UserUpsert {
+	u.SetExcluded(user.FieldPlanID)
+	return u
+}
+
+// AddPlanID adds v to the "plan_id" field.
+func (u *UserUpsert) AddPlanID(v int) *UserUpsert {
+	u.Add(user.FieldPlanID, v)
+	return u
+}
+
+// ClearPlanID clears the value of the "plan_id" field.
+func (u *UserUpsert) ClearPlanID() *UserUpsert {
+	u.SetNull(user.FieldPlanID)
+	return u
+}
+
+// SetPlanOrderID sets the "plan_order_id" field.
+func (u *UserUpsert) SetPlanOrderID(v int) *UserUpsert {
+	u.Set(user.FieldPlanOrderID, v)
+	return u
+}
+
+// UpdatePlanOrderID sets the "plan_order_id" field to the value that was provided on create.
+func (u *UserUpsert) UpdatePlanOrderID() *UserUpsert {
+	u.SetExcluded(user.FieldPlanOrderID)
+	return u
+}
+
+// AddPlanOrderID adds v to the "plan_order_id" field.
+func (u *UserUpsert) AddPlanOrderID(v int) *UserUpsert {
+	u.Add(user.FieldPlanOrderID, v)
+	return u
+}
+
+// ClearPlanOrderID clears the value of the "plan_order_id" field.
+func (u *UserUpsert) ClearPlanOrderID() *UserUpsert {
+	u.SetNull(user.FieldPlanOrderID)
+	return u
+}
+
+// SetPlanExpiresAt sets the "plan_expires_at" field.
+func (u *UserUpsert) SetPlanExpiresAt(v time.Time) *UserUpsert {
+	u.Set(user.FieldPlanExpiresAt, v)
+	return u
+}
+
+// UpdatePlanExpiresAt sets the "plan_expires_at" field to the value that was provided on create.
+func (u *UserUpsert) UpdatePlanExpiresAt() *UserUpsert {
+	u.SetExcluded(user.FieldPlanExpiresAt)
+	return u
+}
+
+// ClearPlanExpiresAt clears the value of the "plan_expires_at" field.
+func (u *UserUpsert) ClearPlanExpiresAt() *UserUpsert {
+	u.SetNull(user.FieldPlanExpiresAt)
+	return u
+}
+
+// SetPreviousGroupID sets the "previous_group_id" field.
+func (u *UserUpsert) SetPreviousGroupID(v int) *UserUpsert {
+	u.Set(user.FieldPreviousGroupID, v)
+	return u
+}
+
+// UpdatePreviousGroupID sets the "previous_group_id" field to the value that was provided on create.
+func (u *UserUpsert) UpdatePreviousGroupID() *UserUpsert {
+	u.SetExcluded(user.FieldPreviousGroupID)
+	return u
+}
+
+// AddPreviousGroupID adds v to the "previous_group_id" field.
+func (u *UserUpsert) AddPreviousGroupID(v int) *UserUpsert {
+	u.Add(user.FieldPreviousGroupID, v)
+	return u
+}
+
+// ClearPreviousGroupID clears the value of the "previous_group_id" field.
+func (u *UserUpsert) ClearPreviousGroupID() *UserUpsert {
+	u.SetNull(user.FieldPreviousGroupID)
+	return u
+}
+
+// SetTaxID sets the "tax_id" field.
+func (u *UserUpsert) SetTaxID(v string) *UserUpsert {
+	u.Set(user.FieldTaxID, v)
+	return u
+}
+
+// UpdateTaxID sets the "tax_id" field to the value that was provided on create.
+func (u *UserUpsert) UpdateTaxID() *UserUpsert {
+	u.SetExcluded(user.FieldTaxID)
+	return u
+}
+
+// ClearTaxID clears the value of the "tax_id" field.
+func (u *UserUpsert) ClearTaxID() *UserUpsert {
+	u.SetNull(user.FieldTaxID)
+	return u
+}
+
+// SetPhone sets the "phone" field.
+func (u *UserUpsert) SetPhone(v string) *UserUpsert {
+	u.Set(user.FieldPhone, v)
+	return u
+}
+
+// UpdatePhone sets the "phone" field to the value that was provided on create.
+func (u *UserUpsert) UpdatePhone() *UserUpsert {
+	u.SetExcluded(user.FieldPhone)
+	return u
+}
+
+// ClearPhone clears the value of the "phone" field.
+func (u *UserUpsert) ClearPhone() *UserUpsert {
+	u.SetNull(user.FieldPhone)
+	return u
+}
+
+// SetAsaasCustomerID sets the "asaas_customer_id" field.
+func (u *UserUpsert) SetAsaasCustomerID(v string) *UserUpsert {
+	u.Set(user.FieldAsaasCustomerID, v)
+	return u
+}
+
+// UpdateAsaasCustomerID sets the "asaas_customer_id" field to the value that was provided on create.
+func (u *UserUpsert) UpdateAsaasCustomerID() *UserUpsert {
+	u.SetExcluded(user.FieldAsaasCustomerID)
+	return u
+}
+
+// ClearAsaasCustomerID clears the value of the "asaas_customer_id" field.
+func (u *UserUpsert) ClearAsaasCustomerID() *UserUpsert {
+	u.SetNull(user.FieldAsaasCustomerID)
+	return u
+}
+
 // UpdateNewValues updates the mutable fields using the new values that were set on create.
 // Using this option is equivalent to using:
 //
@@ -1087,6 +1357,174 @@ func (u *UserUpsertOne) SetGroupUsers(v int) *UserUpsertOne {
 func (u *UserUpsertOne) UpdateGroupUsers() *UserUpsertOne {
 	return u.Update(func(s *UserUpsert) {
 		s.UpdateGroupUsers()
+	})
+}
+
+// SetPlanID sets the "plan_id" field.
+func (u *UserUpsertOne) SetPlanID(v int) *UserUpsertOne {
+	return u.Update(func(s *UserUpsert) {
+		s.SetPlanID(v)
+	})
+}
+
+// AddPlanID adds v to the "plan_id" field.
+func (u *UserUpsertOne) AddPlanID(v int) *UserUpsertOne {
+	return u.Update(func(s *UserUpsert) {
+		s.AddPlanID(v)
+	})
+}
+
+// UpdatePlanID sets the "plan_id" field to the value that was provided on create.
+func (u *UserUpsertOne) UpdatePlanID() *UserUpsertOne {
+	return u.Update(func(s *UserUpsert) {
+		s.UpdatePlanID()
+	})
+}
+
+// ClearPlanID clears the value of the "plan_id" field.
+func (u *UserUpsertOne) ClearPlanID() *UserUpsertOne {
+	return u.Update(func(s *UserUpsert) {
+		s.ClearPlanID()
+	})
+}
+
+// SetPlanOrderID sets the "plan_order_id" field.
+func (u *UserUpsertOne) SetPlanOrderID(v int) *UserUpsertOne {
+	return u.Update(func(s *UserUpsert) {
+		s.SetPlanOrderID(v)
+	})
+}
+
+// AddPlanOrderID adds v to the "plan_order_id" field.
+func (u *UserUpsertOne) AddPlanOrderID(v int) *UserUpsertOne {
+	return u.Update(func(s *UserUpsert) {
+		s.AddPlanOrderID(v)
+	})
+}
+
+// UpdatePlanOrderID sets the "plan_order_id" field to the value that was provided on create.
+func (u *UserUpsertOne) UpdatePlanOrderID() *UserUpsertOne {
+	return u.Update(func(s *UserUpsert) {
+		s.UpdatePlanOrderID()
+	})
+}
+
+// ClearPlanOrderID clears the value of the "plan_order_id" field.
+func (u *UserUpsertOne) ClearPlanOrderID() *UserUpsertOne {
+	return u.Update(func(s *UserUpsert) {
+		s.ClearPlanOrderID()
+	})
+}
+
+// SetPlanExpiresAt sets the "plan_expires_at" field.
+func (u *UserUpsertOne) SetPlanExpiresAt(v time.Time) *UserUpsertOne {
+	return u.Update(func(s *UserUpsert) {
+		s.SetPlanExpiresAt(v)
+	})
+}
+
+// UpdatePlanExpiresAt sets the "plan_expires_at" field to the value that was provided on create.
+func (u *UserUpsertOne) UpdatePlanExpiresAt() *UserUpsertOne {
+	return u.Update(func(s *UserUpsert) {
+		s.UpdatePlanExpiresAt()
+	})
+}
+
+// ClearPlanExpiresAt clears the value of the "plan_expires_at" field.
+func (u *UserUpsertOne) ClearPlanExpiresAt() *UserUpsertOne {
+	return u.Update(func(s *UserUpsert) {
+		s.ClearPlanExpiresAt()
+	})
+}
+
+// SetPreviousGroupID sets the "previous_group_id" field.
+func (u *UserUpsertOne) SetPreviousGroupID(v int) *UserUpsertOne {
+	return u.Update(func(s *UserUpsert) {
+		s.SetPreviousGroupID(v)
+	})
+}
+
+// AddPreviousGroupID adds v to the "previous_group_id" field.
+func (u *UserUpsertOne) AddPreviousGroupID(v int) *UserUpsertOne {
+	return u.Update(func(s *UserUpsert) {
+		s.AddPreviousGroupID(v)
+	})
+}
+
+// UpdatePreviousGroupID sets the "previous_group_id" field to the value that was provided on create.
+func (u *UserUpsertOne) UpdatePreviousGroupID() *UserUpsertOne {
+	return u.Update(func(s *UserUpsert) {
+		s.UpdatePreviousGroupID()
+	})
+}
+
+// ClearPreviousGroupID clears the value of the "previous_group_id" field.
+func (u *UserUpsertOne) ClearPreviousGroupID() *UserUpsertOne {
+	return u.Update(func(s *UserUpsert) {
+		s.ClearPreviousGroupID()
+	})
+}
+
+// SetTaxID sets the "tax_id" field.
+func (u *UserUpsertOne) SetTaxID(v string) *UserUpsertOne {
+	return u.Update(func(s *UserUpsert) {
+		s.SetTaxID(v)
+	})
+}
+
+// UpdateTaxID sets the "tax_id" field to the value that was provided on create.
+func (u *UserUpsertOne) UpdateTaxID() *UserUpsertOne {
+	return u.Update(func(s *UserUpsert) {
+		s.UpdateTaxID()
+	})
+}
+
+// ClearTaxID clears the value of the "tax_id" field.
+func (u *UserUpsertOne) ClearTaxID() *UserUpsertOne {
+	return u.Update(func(s *UserUpsert) {
+		s.ClearTaxID()
+	})
+}
+
+// SetPhone sets the "phone" field.
+func (u *UserUpsertOne) SetPhone(v string) *UserUpsertOne {
+	return u.Update(func(s *UserUpsert) {
+		s.SetPhone(v)
+	})
+}
+
+// UpdatePhone sets the "phone" field to the value that was provided on create.
+func (u *UserUpsertOne) UpdatePhone() *UserUpsertOne {
+	return u.Update(func(s *UserUpsert) {
+		s.UpdatePhone()
+	})
+}
+
+// ClearPhone clears the value of the "phone" field.
+func (u *UserUpsertOne) ClearPhone() *UserUpsertOne {
+	return u.Update(func(s *UserUpsert) {
+		s.ClearPhone()
+	})
+}
+
+// SetAsaasCustomerID sets the "asaas_customer_id" field.
+func (u *UserUpsertOne) SetAsaasCustomerID(v string) *UserUpsertOne {
+	return u.Update(func(s *UserUpsert) {
+		s.SetAsaasCustomerID(v)
+	})
+}
+
+// UpdateAsaasCustomerID sets the "asaas_customer_id" field to the value that was provided on create.
+func (u *UserUpsertOne) UpdateAsaasCustomerID() *UserUpsertOne {
+	return u.Update(func(s *UserUpsert) {
+		s.UpdateAsaasCustomerID()
+	})
+}
+
+// ClearAsaasCustomerID clears the value of the "asaas_customer_id" field.
+func (u *UserUpsertOne) ClearAsaasCustomerID() *UserUpsertOne {
+	return u.Update(func(s *UserUpsert) {
+		s.ClearAsaasCustomerID()
 	})
 }
 
@@ -1499,6 +1937,174 @@ func (u *UserUpsertBulk) SetGroupUsers(v int) *UserUpsertBulk {
 func (u *UserUpsertBulk) UpdateGroupUsers() *UserUpsertBulk {
 	return u.Update(func(s *UserUpsert) {
 		s.UpdateGroupUsers()
+	})
+}
+
+// SetPlanID sets the "plan_id" field.
+func (u *UserUpsertBulk) SetPlanID(v int) *UserUpsertBulk {
+	return u.Update(func(s *UserUpsert) {
+		s.SetPlanID(v)
+	})
+}
+
+// AddPlanID adds v to the "plan_id" field.
+func (u *UserUpsertBulk) AddPlanID(v int) *UserUpsertBulk {
+	return u.Update(func(s *UserUpsert) {
+		s.AddPlanID(v)
+	})
+}
+
+// UpdatePlanID sets the "plan_id" field to the value that was provided on create.
+func (u *UserUpsertBulk) UpdatePlanID() *UserUpsertBulk {
+	return u.Update(func(s *UserUpsert) {
+		s.UpdatePlanID()
+	})
+}
+
+// ClearPlanID clears the value of the "plan_id" field.
+func (u *UserUpsertBulk) ClearPlanID() *UserUpsertBulk {
+	return u.Update(func(s *UserUpsert) {
+		s.ClearPlanID()
+	})
+}
+
+// SetPlanOrderID sets the "plan_order_id" field.
+func (u *UserUpsertBulk) SetPlanOrderID(v int) *UserUpsertBulk {
+	return u.Update(func(s *UserUpsert) {
+		s.SetPlanOrderID(v)
+	})
+}
+
+// AddPlanOrderID adds v to the "plan_order_id" field.
+func (u *UserUpsertBulk) AddPlanOrderID(v int) *UserUpsertBulk {
+	return u.Update(func(s *UserUpsert) {
+		s.AddPlanOrderID(v)
+	})
+}
+
+// UpdatePlanOrderID sets the "plan_order_id" field to the value that was provided on create.
+func (u *UserUpsertBulk) UpdatePlanOrderID() *UserUpsertBulk {
+	return u.Update(func(s *UserUpsert) {
+		s.UpdatePlanOrderID()
+	})
+}
+
+// ClearPlanOrderID clears the value of the "plan_order_id" field.
+func (u *UserUpsertBulk) ClearPlanOrderID() *UserUpsertBulk {
+	return u.Update(func(s *UserUpsert) {
+		s.ClearPlanOrderID()
+	})
+}
+
+// SetPlanExpiresAt sets the "plan_expires_at" field.
+func (u *UserUpsertBulk) SetPlanExpiresAt(v time.Time) *UserUpsertBulk {
+	return u.Update(func(s *UserUpsert) {
+		s.SetPlanExpiresAt(v)
+	})
+}
+
+// UpdatePlanExpiresAt sets the "plan_expires_at" field to the value that was provided on create.
+func (u *UserUpsertBulk) UpdatePlanExpiresAt() *UserUpsertBulk {
+	return u.Update(func(s *UserUpsert) {
+		s.UpdatePlanExpiresAt()
+	})
+}
+
+// ClearPlanExpiresAt clears the value of the "plan_expires_at" field.
+func (u *UserUpsertBulk) ClearPlanExpiresAt() *UserUpsertBulk {
+	return u.Update(func(s *UserUpsert) {
+		s.ClearPlanExpiresAt()
+	})
+}
+
+// SetPreviousGroupID sets the "previous_group_id" field.
+func (u *UserUpsertBulk) SetPreviousGroupID(v int) *UserUpsertBulk {
+	return u.Update(func(s *UserUpsert) {
+		s.SetPreviousGroupID(v)
+	})
+}
+
+// AddPreviousGroupID adds v to the "previous_group_id" field.
+func (u *UserUpsertBulk) AddPreviousGroupID(v int) *UserUpsertBulk {
+	return u.Update(func(s *UserUpsert) {
+		s.AddPreviousGroupID(v)
+	})
+}
+
+// UpdatePreviousGroupID sets the "previous_group_id" field to the value that was provided on create.
+func (u *UserUpsertBulk) UpdatePreviousGroupID() *UserUpsertBulk {
+	return u.Update(func(s *UserUpsert) {
+		s.UpdatePreviousGroupID()
+	})
+}
+
+// ClearPreviousGroupID clears the value of the "previous_group_id" field.
+func (u *UserUpsertBulk) ClearPreviousGroupID() *UserUpsertBulk {
+	return u.Update(func(s *UserUpsert) {
+		s.ClearPreviousGroupID()
+	})
+}
+
+// SetTaxID sets the "tax_id" field.
+func (u *UserUpsertBulk) SetTaxID(v string) *UserUpsertBulk {
+	return u.Update(func(s *UserUpsert) {
+		s.SetTaxID(v)
+	})
+}
+
+// UpdateTaxID sets the "tax_id" field to the value that was provided on create.
+func (u *UserUpsertBulk) UpdateTaxID() *UserUpsertBulk {
+	return u.Update(func(s *UserUpsert) {
+		s.UpdateTaxID()
+	})
+}
+
+// ClearTaxID clears the value of the "tax_id" field.
+func (u *UserUpsertBulk) ClearTaxID() *UserUpsertBulk {
+	return u.Update(func(s *UserUpsert) {
+		s.ClearTaxID()
+	})
+}
+
+// SetPhone sets the "phone" field.
+func (u *UserUpsertBulk) SetPhone(v string) *UserUpsertBulk {
+	return u.Update(func(s *UserUpsert) {
+		s.SetPhone(v)
+	})
+}
+
+// UpdatePhone sets the "phone" field to the value that was provided on create.
+func (u *UserUpsertBulk) UpdatePhone() *UserUpsertBulk {
+	return u.Update(func(s *UserUpsert) {
+		s.UpdatePhone()
+	})
+}
+
+// ClearPhone clears the value of the "phone" field.
+func (u *UserUpsertBulk) ClearPhone() *UserUpsertBulk {
+	return u.Update(func(s *UserUpsert) {
+		s.ClearPhone()
+	})
+}
+
+// SetAsaasCustomerID sets the "asaas_customer_id" field.
+func (u *UserUpsertBulk) SetAsaasCustomerID(v string) *UserUpsertBulk {
+	return u.Update(func(s *UserUpsert) {
+		s.SetAsaasCustomerID(v)
+	})
+}
+
+// UpdateAsaasCustomerID sets the "asaas_customer_id" field to the value that was provided on create.
+func (u *UserUpsertBulk) UpdateAsaasCustomerID() *UserUpsertBulk {
+	return u.Update(func(s *UserUpsert) {
+		s.UpdateAsaasCustomerID()
+	})
+}
+
+// ClearAsaasCustomerID clears the value of the "asaas_customer_id" field.
+func (u *UserUpsertBulk) ClearAsaasCustomerID() *UserUpsertBulk {
+	return u.Update(func(s *UserUpsert) {
+		s.ClearAsaasCustomerID()
 	})
 }
 

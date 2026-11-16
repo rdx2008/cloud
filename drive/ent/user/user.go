@@ -41,6 +41,20 @@ const (
 	FieldSettings = "settings"
 	// FieldGroupUsers holds the string denoting the group_users field in the database.
 	FieldGroupUsers = "group_users"
+	// FieldPlanID holds the string denoting the plan_id field in the database.
+	FieldPlanID = "plan_id"
+	// FieldPlanOrderID holds the string denoting the plan_order_id field in the database.
+	FieldPlanOrderID = "plan_order_id"
+	// FieldPlanExpiresAt holds the string denoting the plan_expires_at field in the database.
+	FieldPlanExpiresAt = "plan_expires_at"
+	// FieldPreviousGroupID holds the string denoting the previous_group_id field in the database.
+	FieldPreviousGroupID = "previous_group_id"
+	// FieldTaxID holds the string denoting the tax_id field in the database.
+	FieldTaxID = "tax_id"
+	// FieldPhone holds the string denoting the phone field in the database.
+	FieldPhone = "phone"
+	// FieldAsaasCustomerID holds the string denoting the asaas_customer_id field in the database.
+	FieldAsaasCustomerID = "asaas_customer_id"
 	// EdgeGroup holds the string denoting the group edge name in mutations.
 	EdgeGroup = "group"
 	// EdgeFiles holds the string denoting the files edge name in mutations.
@@ -141,6 +155,13 @@ var Columns = []string{
 	FieldAvatar,
 	FieldSettings,
 	FieldGroupUsers,
+	FieldPlanID,
+	FieldPlanOrderID,
+	FieldPlanExpiresAt,
+	FieldPreviousGroupID,
+	FieldTaxID,
+	FieldPhone,
+	FieldAsaasCustomerID,
 }
 
 // ValidColumn reports if the column name is valid (part of the table columns).
@@ -266,6 +287,41 @@ func ByAvatar(opts ...sql.OrderTermOption) OrderOption {
 // ByGroupUsers orders the results by the group_users field.
 func ByGroupUsers(opts ...sql.OrderTermOption) OrderOption {
 	return sql.OrderByField(FieldGroupUsers, opts...).ToFunc()
+}
+
+// ByPlanID orders the results by the plan_id field.
+func ByPlanID(opts ...sql.OrderTermOption) OrderOption {
+	return sql.OrderByField(FieldPlanID, opts...).ToFunc()
+}
+
+// ByPlanOrderID orders the results by the plan_order_id field.
+func ByPlanOrderID(opts ...sql.OrderTermOption) OrderOption {
+	return sql.OrderByField(FieldPlanOrderID, opts...).ToFunc()
+}
+
+// ByPlanExpiresAt orders the results by the plan_expires_at field.
+func ByPlanExpiresAt(opts ...sql.OrderTermOption) OrderOption {
+	return sql.OrderByField(FieldPlanExpiresAt, opts...).ToFunc()
+}
+
+// ByPreviousGroupID orders the results by the previous_group_id field.
+func ByPreviousGroupID(opts ...sql.OrderTermOption) OrderOption {
+	return sql.OrderByField(FieldPreviousGroupID, opts...).ToFunc()
+}
+
+// ByTaxID orders the results by the tax_id field.
+func ByTaxID(opts ...sql.OrderTermOption) OrderOption {
+	return sql.OrderByField(FieldTaxID, opts...).ToFunc()
+}
+
+// ByPhone orders the results by the phone field.
+func ByPhone(opts ...sql.OrderTermOption) OrderOption {
+	return sql.OrderByField(FieldPhone, opts...).ToFunc()
+}
+
+// ByAsaasCustomerID orders the results by the asaas_customer_id field.
+func ByAsaasCustomerID(opts ...sql.OrderTermOption) OrderOption {
+	return sql.OrderByField(FieldAsaasCustomerID, opts...).ToFunc()
 }
 
 // ByGroupField orders the results by group field.

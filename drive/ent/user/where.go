@@ -105,6 +105,41 @@ func GroupUsers(v int) predicate.User {
 	return predicate.User(sql.FieldEQ(FieldGroupUsers, v))
 }
 
+// PlanID applies equality check predicate on the "plan_id" field. It's identical to PlanIDEQ.
+func PlanID(v int) predicate.User {
+	return predicate.User(sql.FieldEQ(FieldPlanID, v))
+}
+
+// PlanOrderID applies equality check predicate on the "plan_order_id" field. It's identical to PlanOrderIDEQ.
+func PlanOrderID(v int) predicate.User {
+	return predicate.User(sql.FieldEQ(FieldPlanOrderID, v))
+}
+
+// PlanExpiresAt applies equality check predicate on the "plan_expires_at" field. It's identical to PlanExpiresAtEQ.
+func PlanExpiresAt(v time.Time) predicate.User {
+	return predicate.User(sql.FieldEQ(FieldPlanExpiresAt, v))
+}
+
+// PreviousGroupID applies equality check predicate on the "previous_group_id" field. It's identical to PreviousGroupIDEQ.
+func PreviousGroupID(v int) predicate.User {
+	return predicate.User(sql.FieldEQ(FieldPreviousGroupID, v))
+}
+
+// TaxID applies equality check predicate on the "tax_id" field. It's identical to TaxIDEQ.
+func TaxID(v string) predicate.User {
+	return predicate.User(sql.FieldEQ(FieldTaxID, v))
+}
+
+// Phone applies equality check predicate on the "phone" field. It's identical to PhoneEQ.
+func Phone(v string) predicate.User {
+	return predicate.User(sql.FieldEQ(FieldPhone, v))
+}
+
+// AsaasCustomerID applies equality check predicate on the "asaas_customer_id" field. It's identical to AsaasCustomerIDEQ.
+func AsaasCustomerID(v string) predicate.User {
+	return predicate.User(sql.FieldEQ(FieldAsaasCustomerID, v))
+}
+
 // CreatedAtEQ applies the EQ predicate on the "created_at" field.
 func CreatedAtEQ(v time.Time) predicate.User {
 	return predicate.User(sql.FieldEQ(FieldCreatedAt, v))
@@ -678,6 +713,431 @@ func GroupUsersIn(vs ...int) predicate.User {
 // GroupUsersNotIn applies the NotIn predicate on the "group_users" field.
 func GroupUsersNotIn(vs ...int) predicate.User {
 	return predicate.User(sql.FieldNotIn(FieldGroupUsers, vs...))
+}
+
+// PlanIDEQ applies the EQ predicate on the "plan_id" field.
+func PlanIDEQ(v int) predicate.User {
+	return predicate.User(sql.FieldEQ(FieldPlanID, v))
+}
+
+// PlanIDNEQ applies the NEQ predicate on the "plan_id" field.
+func PlanIDNEQ(v int) predicate.User {
+	return predicate.User(sql.FieldNEQ(FieldPlanID, v))
+}
+
+// PlanIDIn applies the In predicate on the "plan_id" field.
+func PlanIDIn(vs ...int) predicate.User {
+	return predicate.User(sql.FieldIn(FieldPlanID, vs...))
+}
+
+// PlanIDNotIn applies the NotIn predicate on the "plan_id" field.
+func PlanIDNotIn(vs ...int) predicate.User {
+	return predicate.User(sql.FieldNotIn(FieldPlanID, vs...))
+}
+
+// PlanIDGT applies the GT predicate on the "plan_id" field.
+func PlanIDGT(v int) predicate.User {
+	return predicate.User(sql.FieldGT(FieldPlanID, v))
+}
+
+// PlanIDGTE applies the GTE predicate on the "plan_id" field.
+func PlanIDGTE(v int) predicate.User {
+	return predicate.User(sql.FieldGTE(FieldPlanID, v))
+}
+
+// PlanIDLT applies the LT predicate on the "plan_id" field.
+func PlanIDLT(v int) predicate.User {
+	return predicate.User(sql.FieldLT(FieldPlanID, v))
+}
+
+// PlanIDLTE applies the LTE predicate on the "plan_id" field.
+func PlanIDLTE(v int) predicate.User {
+	return predicate.User(sql.FieldLTE(FieldPlanID, v))
+}
+
+// PlanIDIsNil applies the IsNil predicate on the "plan_id" field.
+func PlanIDIsNil() predicate.User {
+	return predicate.User(sql.FieldIsNull(FieldPlanID))
+}
+
+// PlanIDNotNil applies the NotNil predicate on the "plan_id" field.
+func PlanIDNotNil() predicate.User {
+	return predicate.User(sql.FieldNotNull(FieldPlanID))
+}
+
+// PlanOrderIDEQ applies the EQ predicate on the "plan_order_id" field.
+func PlanOrderIDEQ(v int) predicate.User {
+	return predicate.User(sql.FieldEQ(FieldPlanOrderID, v))
+}
+
+// PlanOrderIDNEQ applies the NEQ predicate on the "plan_order_id" field.
+func PlanOrderIDNEQ(v int) predicate.User {
+	return predicate.User(sql.FieldNEQ(FieldPlanOrderID, v))
+}
+
+// PlanOrderIDIn applies the In predicate on the "plan_order_id" field.
+func PlanOrderIDIn(vs ...int) predicate.User {
+	return predicate.User(sql.FieldIn(FieldPlanOrderID, vs...))
+}
+
+// PlanOrderIDNotIn applies the NotIn predicate on the "plan_order_id" field.
+func PlanOrderIDNotIn(vs ...int) predicate.User {
+	return predicate.User(sql.FieldNotIn(FieldPlanOrderID, vs...))
+}
+
+// PlanOrderIDGT applies the GT predicate on the "plan_order_id" field.
+func PlanOrderIDGT(v int) predicate.User {
+	return predicate.User(sql.FieldGT(FieldPlanOrderID, v))
+}
+
+// PlanOrderIDGTE applies the GTE predicate on the "plan_order_id" field.
+func PlanOrderIDGTE(v int) predicate.User {
+	return predicate.User(sql.FieldGTE(FieldPlanOrderID, v))
+}
+
+// PlanOrderIDLT applies the LT predicate on the "plan_order_id" field.
+func PlanOrderIDLT(v int) predicate.User {
+	return predicate.User(sql.FieldLT(FieldPlanOrderID, v))
+}
+
+// PlanOrderIDLTE applies the LTE predicate on the "plan_order_id" field.
+func PlanOrderIDLTE(v int) predicate.User {
+	return predicate.User(sql.FieldLTE(FieldPlanOrderID, v))
+}
+
+// PlanOrderIDIsNil applies the IsNil predicate on the "plan_order_id" field.
+func PlanOrderIDIsNil() predicate.User {
+	return predicate.User(sql.FieldIsNull(FieldPlanOrderID))
+}
+
+// PlanOrderIDNotNil applies the NotNil predicate on the "plan_order_id" field.
+func PlanOrderIDNotNil() predicate.User {
+	return predicate.User(sql.FieldNotNull(FieldPlanOrderID))
+}
+
+// PlanExpiresAtEQ applies the EQ predicate on the "plan_expires_at" field.
+func PlanExpiresAtEQ(v time.Time) predicate.User {
+	return predicate.User(sql.FieldEQ(FieldPlanExpiresAt, v))
+}
+
+// PlanExpiresAtNEQ applies the NEQ predicate on the "plan_expires_at" field.
+func PlanExpiresAtNEQ(v time.Time) predicate.User {
+	return predicate.User(sql.FieldNEQ(FieldPlanExpiresAt, v))
+}
+
+// PlanExpiresAtIn applies the In predicate on the "plan_expires_at" field.
+func PlanExpiresAtIn(vs ...time.Time) predicate.User {
+	return predicate.User(sql.FieldIn(FieldPlanExpiresAt, vs...))
+}
+
+// PlanExpiresAtNotIn applies the NotIn predicate on the "plan_expires_at" field.
+func PlanExpiresAtNotIn(vs ...time.Time) predicate.User {
+	return predicate.User(sql.FieldNotIn(FieldPlanExpiresAt, vs...))
+}
+
+// PlanExpiresAtGT applies the GT predicate on the "plan_expires_at" field.
+func PlanExpiresAtGT(v time.Time) predicate.User {
+	return predicate.User(sql.FieldGT(FieldPlanExpiresAt, v))
+}
+
+// PlanExpiresAtGTE applies the GTE predicate on the "plan_expires_at" field.
+func PlanExpiresAtGTE(v time.Time) predicate.User {
+	return predicate.User(sql.FieldGTE(FieldPlanExpiresAt, v))
+}
+
+// PlanExpiresAtLT applies the LT predicate on the "plan_expires_at" field.
+func PlanExpiresAtLT(v time.Time) predicate.User {
+	return predicate.User(sql.FieldLT(FieldPlanExpiresAt, v))
+}
+
+// PlanExpiresAtLTE applies the LTE predicate on the "plan_expires_at" field.
+func PlanExpiresAtLTE(v time.Time) predicate.User {
+	return predicate.User(sql.FieldLTE(FieldPlanExpiresAt, v))
+}
+
+// PlanExpiresAtIsNil applies the IsNil predicate on the "plan_expires_at" field.
+func PlanExpiresAtIsNil() predicate.User {
+	return predicate.User(sql.FieldIsNull(FieldPlanExpiresAt))
+}
+
+// PlanExpiresAtNotNil applies the NotNil predicate on the "plan_expires_at" field.
+func PlanExpiresAtNotNil() predicate.User {
+	return predicate.User(sql.FieldNotNull(FieldPlanExpiresAt))
+}
+
+// PreviousGroupIDEQ applies the EQ predicate on the "previous_group_id" field.
+func PreviousGroupIDEQ(v int) predicate.User {
+	return predicate.User(sql.FieldEQ(FieldPreviousGroupID, v))
+}
+
+// PreviousGroupIDNEQ applies the NEQ predicate on the "previous_group_id" field.
+func PreviousGroupIDNEQ(v int) predicate.User {
+	return predicate.User(sql.FieldNEQ(FieldPreviousGroupID, v))
+}
+
+// PreviousGroupIDIn applies the In predicate on the "previous_group_id" field.
+func PreviousGroupIDIn(vs ...int) predicate.User {
+	return predicate.User(sql.FieldIn(FieldPreviousGroupID, vs...))
+}
+
+// PreviousGroupIDNotIn applies the NotIn predicate on the "previous_group_id" field.
+func PreviousGroupIDNotIn(vs ...int) predicate.User {
+	return predicate.User(sql.FieldNotIn(FieldPreviousGroupID, vs...))
+}
+
+// PreviousGroupIDGT applies the GT predicate on the "previous_group_id" field.
+func PreviousGroupIDGT(v int) predicate.User {
+	return predicate.User(sql.FieldGT(FieldPreviousGroupID, v))
+}
+
+// PreviousGroupIDGTE applies the GTE predicate on the "previous_group_id" field.
+func PreviousGroupIDGTE(v int) predicate.User {
+	return predicate.User(sql.FieldGTE(FieldPreviousGroupID, v))
+}
+
+// PreviousGroupIDLT applies the LT predicate on the "previous_group_id" field.
+func PreviousGroupIDLT(v int) predicate.User {
+	return predicate.User(sql.FieldLT(FieldPreviousGroupID, v))
+}
+
+// PreviousGroupIDLTE applies the LTE predicate on the "previous_group_id" field.
+func PreviousGroupIDLTE(v int) predicate.User {
+	return predicate.User(sql.FieldLTE(FieldPreviousGroupID, v))
+}
+
+// PreviousGroupIDIsNil applies the IsNil predicate on the "previous_group_id" field.
+func PreviousGroupIDIsNil() predicate.User {
+	return predicate.User(sql.FieldIsNull(FieldPreviousGroupID))
+}
+
+// PreviousGroupIDNotNil applies the NotNil predicate on the "previous_group_id" field.
+func PreviousGroupIDNotNil() predicate.User {
+	return predicate.User(sql.FieldNotNull(FieldPreviousGroupID))
+}
+
+// TaxIDEQ applies the EQ predicate on the "tax_id" field.
+func TaxIDEQ(v string) predicate.User {
+	return predicate.User(sql.FieldEQ(FieldTaxID, v))
+}
+
+// TaxIDNEQ applies the NEQ predicate on the "tax_id" field.
+func TaxIDNEQ(v string) predicate.User {
+	return predicate.User(sql.FieldNEQ(FieldTaxID, v))
+}
+
+// TaxIDIn applies the In predicate on the "tax_id" field.
+func TaxIDIn(vs ...string) predicate.User {
+	return predicate.User(sql.FieldIn(FieldTaxID, vs...))
+}
+
+// TaxIDNotIn applies the NotIn predicate on the "tax_id" field.
+func TaxIDNotIn(vs ...string) predicate.User {
+	return predicate.User(sql.FieldNotIn(FieldTaxID, vs...))
+}
+
+// TaxIDGT applies the GT predicate on the "tax_id" field.
+func TaxIDGT(v string) predicate.User {
+	return predicate.User(sql.FieldGT(FieldTaxID, v))
+}
+
+// TaxIDGTE applies the GTE predicate on the "tax_id" field.
+func TaxIDGTE(v string) predicate.User {
+	return predicate.User(sql.FieldGTE(FieldTaxID, v))
+}
+
+// TaxIDLT applies the LT predicate on the "tax_id" field.
+func TaxIDLT(v string) predicate.User {
+	return predicate.User(sql.FieldLT(FieldTaxID, v))
+}
+
+// TaxIDLTE applies the LTE predicate on the "tax_id" field.
+func TaxIDLTE(v string) predicate.User {
+	return predicate.User(sql.FieldLTE(FieldTaxID, v))
+}
+
+// TaxIDContains applies the Contains predicate on the "tax_id" field.
+func TaxIDContains(v string) predicate.User {
+	return predicate.User(sql.FieldContains(FieldTaxID, v))
+}
+
+// TaxIDHasPrefix applies the HasPrefix predicate on the "tax_id" field.
+func TaxIDHasPrefix(v string) predicate.User {
+	return predicate.User(sql.FieldHasPrefix(FieldTaxID, v))
+}
+
+// TaxIDHasSuffix applies the HasSuffix predicate on the "tax_id" field.
+func TaxIDHasSuffix(v string) predicate.User {
+	return predicate.User(sql.FieldHasSuffix(FieldTaxID, v))
+}
+
+// TaxIDIsNil applies the IsNil predicate on the "tax_id" field.
+func TaxIDIsNil() predicate.User {
+	return predicate.User(sql.FieldIsNull(FieldTaxID))
+}
+
+// TaxIDNotNil applies the NotNil predicate on the "tax_id" field.
+func TaxIDNotNil() predicate.User {
+	return predicate.User(sql.FieldNotNull(FieldTaxID))
+}
+
+// TaxIDEqualFold applies the EqualFold predicate on the "tax_id" field.
+func TaxIDEqualFold(v string) predicate.User {
+	return predicate.User(sql.FieldEqualFold(FieldTaxID, v))
+}
+
+// TaxIDContainsFold applies the ContainsFold predicate on the "tax_id" field.
+func TaxIDContainsFold(v string) predicate.User {
+	return predicate.User(sql.FieldContainsFold(FieldTaxID, v))
+}
+
+// PhoneEQ applies the EQ predicate on the "phone" field.
+func PhoneEQ(v string) predicate.User {
+	return predicate.User(sql.FieldEQ(FieldPhone, v))
+}
+
+// PhoneNEQ applies the NEQ predicate on the "phone" field.
+func PhoneNEQ(v string) predicate.User {
+	return predicate.User(sql.FieldNEQ(FieldPhone, v))
+}
+
+// PhoneIn applies the In predicate on the "phone" field.
+func PhoneIn(vs ...string) predicate.User {
+	return predicate.User(sql.FieldIn(FieldPhone, vs...))
+}
+
+// PhoneNotIn applies the NotIn predicate on the "phone" field.
+func PhoneNotIn(vs ...string) predicate.User {
+	return predicate.User(sql.FieldNotIn(FieldPhone, vs...))
+}
+
+// PhoneGT applies the GT predicate on the "phone" field.
+func PhoneGT(v string) predicate.User {
+	return predicate.User(sql.FieldGT(FieldPhone, v))
+}
+
+// PhoneGTE applies the GTE predicate on the "phone" field.
+func PhoneGTE(v string) predicate.User {
+	return predicate.User(sql.FieldGTE(FieldPhone, v))
+}
+
+// PhoneLT applies the LT predicate on the "phone" field.
+func PhoneLT(v string) predicate.User {
+	return predicate.User(sql.FieldLT(FieldPhone, v))
+}
+
+// PhoneLTE applies the LTE predicate on the "phone" field.
+func PhoneLTE(v string) predicate.User {
+	return predicate.User(sql.FieldLTE(FieldPhone, v))
+}
+
+// PhoneContains applies the Contains predicate on the "phone" field.
+func PhoneContains(v string) predicate.User {
+	return predicate.User(sql.FieldContains(FieldPhone, v))
+}
+
+// PhoneHasPrefix applies the HasPrefix predicate on the "phone" field.
+func PhoneHasPrefix(v string) predicate.User {
+	return predicate.User(sql.FieldHasPrefix(FieldPhone, v))
+}
+
+// PhoneHasSuffix applies the HasSuffix predicate on the "phone" field.
+func PhoneHasSuffix(v string) predicate.User {
+	return predicate.User(sql.FieldHasSuffix(FieldPhone, v))
+}
+
+// PhoneIsNil applies the IsNil predicate on the "phone" field.
+func PhoneIsNil() predicate.User {
+	return predicate.User(sql.FieldIsNull(FieldPhone))
+}
+
+// PhoneNotNil applies the NotNil predicate on the "phone" field.
+func PhoneNotNil() predicate.User {
+	return predicate.User(sql.FieldNotNull(FieldPhone))
+}
+
+// PhoneEqualFold applies the EqualFold predicate on the "phone" field.
+func PhoneEqualFold(v string) predicate.User {
+	return predicate.User(sql.FieldEqualFold(FieldPhone, v))
+}
+
+// PhoneContainsFold applies the ContainsFold predicate on the "phone" field.
+func PhoneContainsFold(v string) predicate.User {
+	return predicate.User(sql.FieldContainsFold(FieldPhone, v))
+}
+
+// AsaasCustomerIDEQ applies the EQ predicate on the "asaas_customer_id" field.
+func AsaasCustomerIDEQ(v string) predicate.User {
+	return predicate.User(sql.FieldEQ(FieldAsaasCustomerID, v))
+}
+
+// AsaasCustomerIDNEQ applies the NEQ predicate on the "asaas_customer_id" field.
+func AsaasCustomerIDNEQ(v string) predicate.User {
+	return predicate.User(sql.FieldNEQ(FieldAsaasCustomerID, v))
+}
+
+// AsaasCustomerIDIn applies the In predicate on the "asaas_customer_id" field.
+func AsaasCustomerIDIn(vs ...string) predicate.User {
+	return predicate.User(sql.FieldIn(FieldAsaasCustomerID, vs...))
+}
+
+// AsaasCustomerIDNotIn applies the NotIn predicate on the "asaas_customer_id" field.
+func AsaasCustomerIDNotIn(vs ...string) predicate.User {
+	return predicate.User(sql.FieldNotIn(FieldAsaasCustomerID, vs...))
+}
+
+// AsaasCustomerIDGT applies the GT predicate on the "asaas_customer_id" field.
+func AsaasCustomerIDGT(v string) predicate.User {
+	return predicate.User(sql.FieldGT(FieldAsaasCustomerID, v))
+}
+
+// AsaasCustomerIDGTE applies the GTE predicate on the "asaas_customer_id" field.
+func AsaasCustomerIDGTE(v string) predicate.User {
+	return predicate.User(sql.FieldGTE(FieldAsaasCustomerID, v))
+}
+
+// AsaasCustomerIDLT applies the LT predicate on the "asaas_customer_id" field.
+func AsaasCustomerIDLT(v string) predicate.User {
+	return predicate.User(sql.FieldLT(FieldAsaasCustomerID, v))
+}
+
+// AsaasCustomerIDLTE applies the LTE predicate on the "asaas_customer_id" field.
+func AsaasCustomerIDLTE(v string) predicate.User {
+	return predicate.User(sql.FieldLTE(FieldAsaasCustomerID, v))
+}
+
+// AsaasCustomerIDContains applies the Contains predicate on the "asaas_customer_id" field.
+func AsaasCustomerIDContains(v string) predicate.User {
+	return predicate.User(sql.FieldContains(FieldAsaasCustomerID, v))
+}
+
+// AsaasCustomerIDHasPrefix applies the HasPrefix predicate on the "asaas_customer_id" field.
+func AsaasCustomerIDHasPrefix(v string) predicate.User {
+	return predicate.User(sql.FieldHasPrefix(FieldAsaasCustomerID, v))
+}
+
+// AsaasCustomerIDHasSuffix applies the HasSuffix predicate on the "asaas_customer_id" field.
+func AsaasCustomerIDHasSuffix(v string) predicate.User {
+	return predicate.User(sql.FieldHasSuffix(FieldAsaasCustomerID, v))
+}
+
+// AsaasCustomerIDIsNil applies the IsNil predicate on the "asaas_customer_id" field.
+func AsaasCustomerIDIsNil() predicate.User {
+	return predicate.User(sql.FieldIsNull(FieldAsaasCustomerID))
+}
+
+// AsaasCustomerIDNotNil applies the NotNil predicate on the "asaas_customer_id" field.
+func AsaasCustomerIDNotNil() predicate.User {
+	return predicate.User(sql.FieldNotNull(FieldAsaasCustomerID))
+}
+
+// AsaasCustomerIDEqualFold applies the EqualFold predicate on the "asaas_customer_id" field.
+func AsaasCustomerIDEqualFold(v string) predicate.User {
+	return predicate.User(sql.FieldEqualFold(FieldAsaasCustomerID, v))
+}
+
+// AsaasCustomerIDContainsFold applies the ContainsFold predicate on the "asaas_customer_id" field.
+func AsaasCustomerIDContainsFold(v string) predicate.User {
+	return predicate.User(sql.FieldContainsFold(FieldAsaasCustomerID, v))
 }
 
 // HasGroup applies the HasEdge predicate on the "group" edge.

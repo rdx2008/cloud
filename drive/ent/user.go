@@ -44,6 +44,20 @@ type User struct {
 	Settings *types.UserSetting `json:"settings,omitempty"`
 	// GroupUsers holds the value of the "group_users" field.
 	GroupUsers int `json:"group_users,omitempty"`
+	// PlanID holds the value of the "plan_id" field.
+	PlanID *int `json:"plan_id,omitempty"`
+	// PlanOrderID holds the value of the "plan_order_id" field.
+	PlanOrderID *int `json:"plan_order_id,omitempty"`
+	// PlanExpiresAt holds the value of the "plan_expires_at" field.
+	PlanExpiresAt *time.Time `json:"plan_expires_at,omitempty"`
+	// PreviousGroupID holds the value of the "previous_group_id" field.
+	PreviousGroupID *int `json:"previous_group_id,omitempty"`
+	// TaxID holds the value of the "tax_id" field.
+	TaxID string `json:"tax_id,omitempty"`
+	// Phone holds the value of the "phone" field.
+	Phone string `json:"phone,omitempty"`
+	// AsaasCustomerID holds the value of the "asaas_customer_id" field.
+	AsaasCustomerID string `json:"asaas_customer_id,omitempty"`
 	// Edges holds the relations/edges for other nodes in the graph.
 	// The values are being populated by the UserQuery when eager-loading is set.
 	Edges        UserEdges `json:"edges"`
@@ -167,11 +181,11 @@ func (*User) scanValues(columns []string) ([]any, error) {
 		switch columns[i] {
 		case user.FieldSettings:
 			values[i] = new([]byte)
-		case user.FieldID, user.FieldStorage, user.FieldGroupUsers:
+		case user.FieldID, user.FieldStorage, user.FieldGroupUsers, user.FieldPlanID, user.FieldPlanOrderID, user.FieldPreviousGroupID:
 			values[i] = new(sql.NullInt64)
-		case user.FieldEmail, user.FieldNick, user.FieldPassword, user.FieldStatus, user.FieldTwoFactorSecret, user.FieldAvatar:
+		case user.FieldEmail, user.FieldNick, user.FieldPassword, user.FieldStatus, user.FieldTwoFactorSecret, user.FieldAvatar, user.FieldTaxID, user.FieldPhone, user.FieldAsaasCustomerID:
 			values[i] = new(sql.NullString)
-		case user.FieldCreatedAt, user.FieldUpdatedAt, user.FieldDeletedAt:
+		case user.FieldCreatedAt, user.FieldUpdatedAt, user.FieldDeletedAt, user.FieldPlanExpiresAt:
 			values[i] = new(sql.NullTime)
 		default:
 			values[i] = new(sql.UnknownType)
@@ -268,6 +282,52 @@ func (u *User) assignValues(columns []string, values []any) error {
 				return fmt.Errorf("unexpected type %T for field group_users", values[i])
 			} else if value.Valid {
 				u.GroupUsers = int(value.Int64)
+			}
+		case user.FieldPlanID:
+			if value, ok := values[i].(*sql.NullInt64); !ok {
+				return fmt.Errorf("unexpected type %T for field plan_id", values[i])
+			} else if value.Valid {
+				u.PlanID = new(int)
+				*u.PlanID = int(value.Int64)
+			}
+		case user.FieldPlanOrderID:
+			if value, ok := values[i].(*sql.NullInt64); !ok {
+				return fmt.Errorf("unexpected type %T for field plan_order_id", values[i])
+			} else if value.Valid {
+				u.PlanOrderID = new(int)
+				*u.PlanOrderID = int(value.Int64)
+			}
+		case user.FieldPlanExpiresAt:
+			if value, ok := values[i].(*sql.NullTime); !ok {
+				return fmt.Errorf("unexpected type %T for field plan_expires_at", values[i])
+			} else if value.Valid {
+				u.PlanExpiresAt = new(time.Time)
+				*u.PlanExpiresAt = value.Time
+			}
+		case user.FieldPreviousGroupID:
+			if value, ok := values[i].(*sql.NullInt64); !ok {
+				return fmt.Errorf("unexpected type %T for field previous_group_id", values[i])
+			} else if value.Valid {
+				u.PreviousGroupID = new(int)
+				*u.PreviousGroupID = int(value.Int64)
+			}
+		case user.FieldTaxID:
+			if value, ok := values[i].(*sql.NullString); !ok {
+				return fmt.Errorf("unexpected type %T for field tax_id", values[i])
+			} else if value.Valid {
+				u.TaxID = value.String
+			}
+		case user.FieldPhone:
+			if value, ok := values[i].(*sql.NullString); !ok {
+				return fmt.Errorf("unexpected type %T for field phone", values[i])
+			} else if value.Valid {
+				u.Phone = value.String
+			}
+		case user.FieldAsaasCustomerID:
+			if value, ok := values[i].(*sql.NullString); !ok {
+				return fmt.Errorf("unexpected type %T for field asaas_customer_id", values[i])
+			} else if value.Valid {
+				u.AsaasCustomerID = value.String
 			}
 		default:
 			u.selectValues.Set(columns[i], values[i])
@@ -385,6 +445,35 @@ func (u *User) String() string {
 	builder.WriteString(", ")
 	builder.WriteString("group_users=")
 	builder.WriteString(fmt.Sprintf("%v", u.GroupUsers))
+	builder.WriteString(", ")
+	if v := u.PlanID; v != nil {
+		builder.WriteString("plan_id=")
+		builder.WriteString(fmt.Sprintf("%v", *v))
+	}
+	builder.WriteString(", ")
+	if v := u.PlanOrderID; v != nil {
+		builder.WriteString("plan_order_id=")
+		builder.WriteString(fmt.Sprintf("%v", *v))
+	}
+	builder.WriteString(", ")
+	if v := u.PlanExpiresAt; v != nil {
+		builder.WriteString("plan_expires_at=")
+		builder.WriteString(v.Format(time.ANSIC))
+	}
+	builder.WriteString(", ")
+	if v := u.PreviousGroupID; v != nil {
+		builder.WriteString("previous_group_id=")
+		builder.WriteString(fmt.Sprintf("%v", *v))
+	}
+	builder.WriteString(", ")
+	builder.WriteString("tax_id=")
+	builder.WriteString(u.TaxID)
+	builder.WriteString(", ")
+	builder.WriteString("phone=")
+	builder.WriteString(u.Phone)
+	builder.WriteString(", ")
+	builder.WriteString("asaas_customer_id=")
+	builder.WriteString(u.AsaasCustomerID)
 	builder.WriteByte(')')
 	return builder.String()
 }

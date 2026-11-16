@@ -36,6 +36,26 @@ func (User) Fields() []ent.Field {
 			Default(&types.UserSetting{}).
 			Optional(),
 		field.Int("group_users"),
+		// Paid plan state. A nil plan_expires_at means "no expiry, never downgraded".
+		field.Int("plan_id").
+			Optional().
+			Nillable(),
+		field.Int("plan_order_id").
+			Optional().
+			Nillable(),
+		field.Time("plan_expires_at").
+			Optional().
+			Nillable(),
+		field.Int("previous_group_id").
+			Optional().
+			Nillable(),
+		// Billing identity used when creating the customer at the payment provider.
+		field.String("tax_id").
+			Optional(),
+		field.String("phone").
+			Optional(),
+		field.String("asaas_customer_id").
+			Optional(),
 	}
 }
 

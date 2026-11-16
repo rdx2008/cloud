@@ -34,8 +34,14 @@ type Tx struct {
 	OAuthClient *OAuthClientClient
 	// OAuthGrant is the client for interacting with the OAuthGrant builders.
 	OAuthGrant *OAuthGrantClient
+	// Order is the client for interacting with the Order builders.
+	Order *OrderClient
 	// Passkey is the client for interacting with the Passkey builders.
 	Passkey *PasskeyClient
+	// Plan is the client for interacting with the Plan builders.
+	Plan *PlanClient
+	// PlanPeriod is the client for interacting with the PlanPeriod builders.
+	PlanPeriod *PlanPeriodClient
 	// Setting is the client for interacting with the Setting builders.
 	Setting *SettingClient
 	// Share is the client for interacting with the Share builders.
@@ -187,7 +193,10 @@ func (tx *Tx) init() {
 	tx.Node = NewNodeClient(tx.config)
 	tx.OAuthClient = NewOAuthClientClient(tx.config)
 	tx.OAuthGrant = NewOAuthGrantClient(tx.config)
+	tx.Order = NewOrderClient(tx.config)
 	tx.Passkey = NewPasskeyClient(tx.config)
+	tx.Plan = NewPlanClient(tx.config)
+	tx.PlanPeriod = NewPlanPeriodClient(tx.config)
 	tx.Setting = NewSettingClient(tx.config)
 	tx.Share = NewShareClient(tx.config)
 	tx.StoragePolicy = NewStoragePolicyClient(tx.config)

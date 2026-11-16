@@ -213,6 +213,167 @@ func (uu *UserUpdate) SetNillableGroupUsers(i *int) *UserUpdate {
 	return uu
 }
 
+// SetPlanID sets the "plan_id" field.
+func (uu *UserUpdate) SetPlanID(i int) *UserUpdate {
+	uu.mutation.ResetPlanID()
+	uu.mutation.SetPlanID(i)
+	return uu
+}
+
+// SetNillablePlanID sets the "plan_id" field if the given value is not nil.
+func (uu *UserUpdate) SetNillablePlanID(i *int) *UserUpdate {
+	if i != nil {
+		uu.SetPlanID(*i)
+	}
+	return uu
+}
+
+// AddPlanID adds i to the "plan_id" field.
+func (uu *UserUpdate) AddPlanID(i int) *UserUpdate {
+	uu.mutation.AddPlanID(i)
+	return uu
+}
+
+// ClearPlanID clears the value of the "plan_id" field.
+func (uu *UserUpdate) ClearPlanID() *UserUpdate {
+	uu.mutation.ClearPlanID()
+	return uu
+}
+
+// SetPlanOrderID sets the "plan_order_id" field.
+func (uu *UserUpdate) SetPlanOrderID(i int) *UserUpdate {
+	uu.mutation.ResetPlanOrderID()
+	uu.mutation.SetPlanOrderID(i)
+	return uu
+}
+
+// SetNillablePlanOrderID sets the "plan_order_id" field if the given value is not nil.
+func (uu *UserUpdate) SetNillablePlanOrderID(i *int) *UserUpdate {
+	if i != nil {
+		uu.SetPlanOrderID(*i)
+	}
+	return uu
+}
+
+// AddPlanOrderID adds i to the "plan_order_id" field.
+func (uu *UserUpdate) AddPlanOrderID(i int) *UserUpdate {
+	uu.mutation.AddPlanOrderID(i)
+	return uu
+}
+
+// ClearPlanOrderID clears the value of the "plan_order_id" field.
+func (uu *UserUpdate) ClearPlanOrderID() *UserUpdate {
+	uu.mutation.ClearPlanOrderID()
+	return uu
+}
+
+// SetPlanExpiresAt sets the "plan_expires_at" field.
+func (uu *UserUpdate) SetPlanExpiresAt(t time.Time) *UserUpdate {
+	uu.mutation.SetPlanExpiresAt(t)
+	return uu
+}
+
+// SetNillablePlanExpiresAt sets the "plan_expires_at" field if the given value is not nil.
+func (uu *UserUpdate) SetNillablePlanExpiresAt(t *time.Time) *UserUpdate {
+	if t != nil {
+		uu.SetPlanExpiresAt(*t)
+	}
+	return uu
+}
+
+// ClearPlanExpiresAt clears the value of the "plan_expires_at" field.
+func (uu *UserUpdate) ClearPlanExpiresAt() *UserUpdate {
+	uu.mutation.ClearPlanExpiresAt()
+	return uu
+}
+
+// SetPreviousGroupID sets the "previous_group_id" field.
+func (uu *UserUpdate) SetPreviousGroupID(i int) *UserUpdate {
+	uu.mutation.ResetPreviousGroupID()
+	uu.mutation.SetPreviousGroupID(i)
+	return uu
+}
+
+// SetNillablePreviousGroupID sets the "previous_group_id" field if the given value is not nil.
+func (uu *UserUpdate) SetNillablePreviousGroupID(i *int) *UserUpdate {
+	if i != nil {
+		uu.SetPreviousGroupID(*i)
+	}
+	return uu
+}
+
+// AddPreviousGroupID adds i to the "previous_group_id" field.
+func (uu *UserUpdate) AddPreviousGroupID(i int) *UserUpdate {
+	uu.mutation.AddPreviousGroupID(i)
+	return uu
+}
+
+// ClearPreviousGroupID clears the value of the "previous_group_id" field.
+func (uu *UserUpdate) ClearPreviousGroupID() *UserUpdate {
+	uu.mutation.ClearPreviousGroupID()
+	return uu
+}
+
+// SetTaxID sets the "tax_id" field.
+func (uu *UserUpdate) SetTaxID(s string) *UserUpdate {
+	uu.mutation.SetTaxID(s)
+	return uu
+}
+
+// SetNillableTaxID sets the "tax_id" field if the given value is not nil.
+func (uu *UserUpdate) SetNillableTaxID(s *string) *UserUpdate {
+	if s != nil {
+		uu.SetTaxID(*s)
+	}
+	return uu
+}
+
+// ClearTaxID clears the value of the "tax_id" field.
+func (uu *UserUpdate) ClearTaxID() *UserUpdate {
+	uu.mutation.ClearTaxID()
+	return uu
+}
+
+// SetPhone sets the "phone" field.
+func (uu *UserUpdate) SetPhone(s string) *UserUpdate {
+	uu.mutation.SetPhone(s)
+	return uu
+}
+
+// SetNillablePhone sets the "phone" field if the given value is not nil.
+func (uu *UserUpdate) SetNillablePhone(s *string) *UserUpdate {
+	if s != nil {
+		uu.SetPhone(*s)
+	}
+	return uu
+}
+
+// ClearPhone clears the value of the "phone" field.
+func (uu *UserUpdate) ClearPhone() *UserUpdate {
+	uu.mutation.ClearPhone()
+	return uu
+}
+
+// SetAsaasCustomerID sets the "asaas_customer_id" field.
+func (uu *UserUpdate) SetAsaasCustomerID(s string) *UserUpdate {
+	uu.mutation.SetAsaasCustomerID(s)
+	return uu
+}
+
+// SetNillableAsaasCustomerID sets the "asaas_customer_id" field if the given value is not nil.
+func (uu *UserUpdate) SetNillableAsaasCustomerID(s *string) *UserUpdate {
+	if s != nil {
+		uu.SetAsaasCustomerID(*s)
+	}
+	return uu
+}
+
+// ClearAsaasCustomerID clears the value of the "asaas_customer_id" field.
+func (uu *UserUpdate) ClearAsaasCustomerID() *UserUpdate {
+	uu.mutation.ClearAsaasCustomerID()
+	return uu
+}
+
 // SetGroupID sets the "group" edge to the Group entity by ID.
 func (uu *UserUpdate) SetGroupID(id int) *UserUpdate {
 	uu.mutation.SetGroupID(id)
@@ -647,6 +808,57 @@ func (uu *UserUpdate) sqlSave(ctx context.Context) (n int, err error) {
 	}
 	if uu.mutation.SettingsCleared() {
 		_spec.ClearField(user.FieldSettings, field.TypeJSON)
+	}
+	if value, ok := uu.mutation.PlanID(); ok {
+		_spec.SetField(user.FieldPlanID, field.TypeInt, value)
+	}
+	if value, ok := uu.mutation.AddedPlanID(); ok {
+		_spec.AddField(user.FieldPlanID, field.TypeInt, value)
+	}
+	if uu.mutation.PlanIDCleared() {
+		_spec.ClearField(user.FieldPlanID, field.TypeInt)
+	}
+	if value, ok := uu.mutation.PlanOrderID(); ok {
+		_spec.SetField(user.FieldPlanOrderID, field.TypeInt, value)
+	}
+	if value, ok := uu.mutation.AddedPlanOrderID(); ok {
+		_spec.AddField(user.FieldPlanOrderID, field.TypeInt, value)
+	}
+	if uu.mutation.PlanOrderIDCleared() {
+		_spec.ClearField(user.FieldPlanOrderID, field.TypeInt)
+	}
+	if value, ok := uu.mutation.PlanExpiresAt(); ok {
+		_spec.SetField(user.FieldPlanExpiresAt, field.TypeTime, value)
+	}
+	if uu.mutation.PlanExpiresAtCleared() {
+		_spec.ClearField(user.FieldPlanExpiresAt, field.TypeTime)
+	}
+	if value, ok := uu.mutation.PreviousGroupID(); ok {
+		_spec.SetField(user.FieldPreviousGroupID, field.TypeInt, value)
+	}
+	if value, ok := uu.mutation.AddedPreviousGroupID(); ok {
+		_spec.AddField(user.FieldPreviousGroupID, field.TypeInt, value)
+	}
+	if uu.mutation.PreviousGroupIDCleared() {
+		_spec.ClearField(user.FieldPreviousGroupID, field.TypeInt)
+	}
+	if value, ok := uu.mutation.TaxID(); ok {
+		_spec.SetField(user.FieldTaxID, field.TypeString, value)
+	}
+	if uu.mutation.TaxIDCleared() {
+		_spec.ClearField(user.FieldTaxID, field.TypeString)
+	}
+	if value, ok := uu.mutation.Phone(); ok {
+		_spec.SetField(user.FieldPhone, field.TypeString, value)
+	}
+	if uu.mutation.PhoneCleared() {
+		_spec.ClearField(user.FieldPhone, field.TypeString)
+	}
+	if value, ok := uu.mutation.AsaasCustomerID(); ok {
+		_spec.SetField(user.FieldAsaasCustomerID, field.TypeString, value)
+	}
+	if uu.mutation.AsaasCustomerIDCleared() {
+		_spec.ClearField(user.FieldAsaasCustomerID, field.TypeString)
 	}
 	if uu.mutation.GroupCleared() {
 		edge := &sqlgraph.EdgeSpec{
@@ -1232,6 +1444,167 @@ func (uuo *UserUpdateOne) SetNillableGroupUsers(i *int) *UserUpdateOne {
 	return uuo
 }
 
+// SetPlanID sets the "plan_id" field.
+func (uuo *UserUpdateOne) SetPlanID(i int) *UserUpdateOne {
+	uuo.mutation.ResetPlanID()
+	uuo.mutation.SetPlanID(i)
+	return uuo
+}
+
+// SetNillablePlanID sets the "plan_id" field if the given value is not nil.
+func (uuo *UserUpdateOne) SetNillablePlanID(i *int) *UserUpdateOne {
+	if i != nil {
+		uuo.SetPlanID(*i)
+	}
+	return uuo
+}
+
+// AddPlanID adds i to the "plan_id" field.
+func (uuo *UserUpdateOne) AddPlanID(i int) *UserUpdateOne {
+	uuo.mutation.AddPlanID(i)
+	return uuo
+}
+
+// ClearPlanID clears the value of the "plan_id" field.
+func (uuo *UserUpdateOne) ClearPlanID() *UserUpdateOne {
+	uuo.mutation.ClearPlanID()
+	return uuo
+}
+
+// SetPlanOrderID sets the "plan_order_id" field.
+func (uuo *UserUpdateOne) SetPlanOrderID(i int) *UserUpdateOne {
+	uuo.mutation.ResetPlanOrderID()
+	uuo.mutation.SetPlanOrderID(i)
+	return uuo
+}
+
+// SetNillablePlanOrderID sets the "plan_order_id" field if the given value is not nil.
+func (uuo *UserUpdateOne) SetNillablePlanOrderID(i *int) *UserUpdateOne {
+	if i != nil {
+		uuo.SetPlanOrderID(*i)
+	}
+	return uuo
+}
+
+// AddPlanOrderID adds i to the "plan_order_id" field.
+func (uuo *UserUpdateOne) AddPlanOrderID(i int) *UserUpdateOne {
+	uuo.mutation.AddPlanOrderID(i)
+	return uuo
+}
+
+// ClearPlanOrderID clears the value of the "plan_order_id" field.
+func (uuo *UserUpdateOne) ClearPlanOrderID() *UserUpdateOne {
+	uuo.mutation.ClearPlanOrderID()
+	return uuo
+}
+
+// SetPlanExpiresAt sets the "plan_expires_at" field.
+func (uuo *UserUpdateOne) SetPlanExpiresAt(t time.Time) *UserUpdateOne {
+	uuo.mutation.SetPlanExpiresAt(t)
+	return uuo
+}
+
+// SetNillablePlanExpiresAt sets the "plan_expires_at" field if the given value is not nil.
+func (uuo *UserUpdateOne) SetNillablePlanExpiresAt(t *time.Time) *UserUpdateOne {
+	if t != nil {
+		uuo.SetPlanExpiresAt(*t)
+	}
+	return uuo
+}
+
+// ClearPlanExpiresAt clears the value of the "plan_expires_at" field.
+func (uuo *UserUpdateOne) ClearPlanExpiresAt() *UserUpdateOne {
+	uuo.mutation.ClearPlanExpiresAt()
+	return uuo
+}
+
+// SetPreviousGroupID sets the "previous_group_id" field.
+func (uuo *UserUpdateOne) SetPreviousGroupID(i int) *UserUpdateOne {
+	uuo.mutation.ResetPreviousGroupID()
+	uuo.mutation.SetPreviousGroupID(i)
+	return uuo
+}
+
+// SetNillablePreviousGroupID sets the "previous_group_id" field if the given value is not nil.
+func (uuo *UserUpdateOne) SetNillablePreviousGroupID(i *int) *UserUpdateOne {
+	if i != nil {
+		uuo.SetPreviousGroupID(*i)
+	}
+	return uuo
+}
+
+// AddPreviousGroupID adds i to the "previous_group_id" field.
+func (uuo *UserUpdateOne) AddPreviousGroupID(i int) *UserUpdateOne {
+	uuo.mutation.AddPreviousGroupID(i)
+	return uuo
+}
+
+// ClearPreviousGroupID clears the value of the "previous_group_id" field.
+func (uuo *UserUpdateOne) ClearPreviousGroupID() *UserUpdateOne {
+	uuo.mutation.ClearPreviousGroupID()
+	return uuo
+}
+
+// SetTaxID sets the "tax_id" field.
+func (uuo *UserUpdateOne) SetTaxID(s string) *UserUpdateOne {
+	uuo.mutation.SetTaxID(s)
+	return uuo
+}
+
+// SetNillableTaxID sets the "tax_id" field if the given value is not nil.
+func (uuo *UserUpdateOne) SetNillableTaxID(s *string) *UserUpdateOne {
+	if s != nil {
+		uuo.SetTaxID(*s)
+	}
+	return uuo
+}
+
+// ClearTaxID clears the value of the "tax_id" field.
+func (uuo *UserUpdateOne) ClearTaxID() *UserUpdateOne {
+	uuo.mutation.ClearTaxID()
+	return uuo
+}
+
+// SetPhone sets the "phone" field.
+func (uuo *UserUpdateOne) SetPhone(s string) *UserUpdateOne {
+	uuo.mutation.SetPhone(s)
+	return uuo
+}
+
+// SetNillablePhone sets the "phone" field if the given value is not nil.
+func (uuo *UserUpdateOne) SetNillablePhone(s *string) *UserUpdateOne {
+	if s != nil {
+		uuo.SetPhone(*s)
+	}
+	return uuo
+}
+
+// ClearPhone clears the value of the "phone" field.
+func (uuo *UserUpdateOne) ClearPhone() *UserUpdateOne {
+	uuo.mutation.ClearPhone()
+	return uuo
+}
+
+// SetAsaasCustomerID sets the "asaas_customer_id" field.
+func (uuo *UserUpdateOne) SetAsaasCustomerID(s string) *UserUpdateOne {
+	uuo.mutation.SetAsaasCustomerID(s)
+	return uuo
+}
+
+// SetNillableAsaasCustomerID sets the "asaas_customer_id" field if the given value is not nil.
+func (uuo *UserUpdateOne) SetNillableAsaasCustomerID(s *string) *UserUpdateOne {
+	if s != nil {
+		uuo.SetAsaasCustomerID(*s)
+	}
+	return uuo
+}
+
+// ClearAsaasCustomerID clears the value of the "asaas_customer_id" field.
+func (uuo *UserUpdateOne) ClearAsaasCustomerID() *UserUpdateOne {
+	uuo.mutation.ClearAsaasCustomerID()
+	return uuo
+}
+
 // SetGroupID sets the "group" edge to the Group entity by ID.
 func (uuo *UserUpdateOne) SetGroupID(id int) *UserUpdateOne {
 	uuo.mutation.SetGroupID(id)
@@ -1696,6 +2069,57 @@ func (uuo *UserUpdateOne) sqlSave(ctx context.Context) (_node *User, err error) 
 	}
 	if uuo.mutation.SettingsCleared() {
 		_spec.ClearField(user.FieldSettings, field.TypeJSON)
+	}
+	if value, ok := uuo.mutation.PlanID(); ok {
+		_spec.SetField(user.FieldPlanID, field.TypeInt, value)
+	}
+	if value, ok := uuo.mutation.AddedPlanID(); ok {
+		_spec.AddField(user.FieldPlanID, field.TypeInt, value)
+	}
+	if uuo.mutation.PlanIDCleared() {
+		_spec.ClearField(user.FieldPlanID, field.TypeInt)
+	}
+	if value, ok := uuo.mutation.PlanOrderID(); ok {
+		_spec.SetField(user.FieldPlanOrderID, field.TypeInt, value)
+	}
+	if value, ok := uuo.mutation.AddedPlanOrderID(); ok {
+		_spec.AddField(user.FieldPlanOrderID, field.TypeInt, value)
+	}
+	if uuo.mutation.PlanOrderIDCleared() {
+		_spec.ClearField(user.FieldPlanOrderID, field.TypeInt)
+	}
+	if value, ok := uuo.mutation.PlanExpiresAt(); ok {
+		_spec.SetField(user.FieldPlanExpiresAt, field.TypeTime, value)
+	}
+	if uuo.mutation.PlanExpiresAtCleared() {
+		_spec.ClearField(user.FieldPlanExpiresAt, field.TypeTime)
+	}
+	if value, ok := uuo.mutation.PreviousGroupID(); ok {
+		_spec.SetField(user.FieldPreviousGroupID, field.TypeInt, value)
+	}
+	if value, ok := uuo.mutation.AddedPreviousGroupID(); ok {
+		_spec.AddField(user.FieldPreviousGroupID, field.TypeInt, value)
+	}
+	if uuo.mutation.PreviousGroupIDCleared() {
+		_spec.ClearField(user.FieldPreviousGroupID, field.TypeInt)
+	}
+	if value, ok := uuo.mutation.TaxID(); ok {
+		_spec.SetField(user.FieldTaxID, field.TypeString, value)
+	}
+	if uuo.mutation.TaxIDCleared() {
+		_spec.ClearField(user.FieldTaxID, field.TypeString)
+	}
+	if value, ok := uuo.mutation.Phone(); ok {
+		_spec.SetField(user.FieldPhone, field.TypeString, value)
+	}
+	if uuo.mutation.PhoneCleared() {
+		_spec.ClearField(user.FieldPhone, field.TypeString)
+	}
+	if value, ok := uuo.mutation.AsaasCustomerID(); ok {
+		_spec.SetField(user.FieldAsaasCustomerID, field.TypeString, value)
+	}
+	if uuo.mutation.AsaasCustomerIDCleared() {
+		_spec.ClearField(user.FieldAsaasCustomerID, field.TypeString)
 	}
 	if uuo.mutation.GroupCleared() {
 		edge := &sqlgraph.EdgeSpec{

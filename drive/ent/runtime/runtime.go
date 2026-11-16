@@ -15,7 +15,10 @@ import (
 	"github.com/cloudreve/Cloudreve/v4/ent/node"
 	"github.com/cloudreve/Cloudreve/v4/ent/oauthclient"
 	"github.com/cloudreve/Cloudreve/v4/ent/oauthgrant"
+	"github.com/cloudreve/Cloudreve/v4/ent/order"
 	"github.com/cloudreve/Cloudreve/v4/ent/passkey"
+	"github.com/cloudreve/Cloudreve/v4/ent/plan"
+	"github.com/cloudreve/Cloudreve/v4/ent/planperiod"
 	"github.com/cloudreve/Cloudreve/v4/ent/schema"
 	"github.com/cloudreve/Cloudreve/v4/ent/setting"
 	"github.com/cloudreve/Cloudreve/v4/ent/share"
@@ -276,6 +279,29 @@ func init() {
 	oauthgrantDescScopes := oauthgrantFields[2].Descriptor()
 	// oauthgrant.DefaultScopes holds the default value on creation for the scopes field.
 	oauthgrant.DefaultScopes = oauthgrantDescScopes.Default.([]string)
+	orderMixin := schema.Order{}.Mixin()
+	orderMixinHooks0 := orderMixin[0].Hooks()
+	order.Hooks[0] = orderMixinHooks0[0]
+	orderMixinInters0 := orderMixin[0].Interceptors()
+	order.Interceptors[0] = orderMixinInters0[0]
+	orderMixinFields0 := orderMixin[0].Fields()
+	_ = orderMixinFields0
+	orderFields := schema.Order{}.Fields()
+	_ = orderFields
+	// orderDescCreatedAt is the schema descriptor for created_at field.
+	orderDescCreatedAt := orderMixinFields0[0].Descriptor()
+	// order.DefaultCreatedAt holds the default value on creation for the created_at field.
+	order.DefaultCreatedAt = orderDescCreatedAt.Default.(func() time.Time)
+	// orderDescUpdatedAt is the schema descriptor for updated_at field.
+	orderDescUpdatedAt := orderMixinFields0[1].Descriptor()
+	// order.DefaultUpdatedAt holds the default value on creation for the updated_at field.
+	order.DefaultUpdatedAt = orderDescUpdatedAt.Default.(func() time.Time)
+	// order.UpdateDefaultUpdatedAt holds the default value on update for the updated_at field.
+	order.UpdateDefaultUpdatedAt = orderDescUpdatedAt.UpdateDefault.(func() time.Time)
+	// orderDescCreditCents is the schema descriptor for credit_cents field.
+	orderDescCreditCents := orderFields[6].Descriptor()
+	// order.DefaultCreditCents holds the default value on creation for the credit_cents field.
+	order.DefaultCreditCents = orderDescCreditCents.Default.(int64)
 	passkeyMixin := schema.Passkey{}.Mixin()
 	passkeyMixinHooks0 := passkeyMixin[0].Hooks()
 	passkey.Hooks[0] = passkeyMixinHooks0[0]
@@ -295,6 +321,56 @@ func init() {
 	passkey.DefaultUpdatedAt = passkeyDescUpdatedAt.Default.(func() time.Time)
 	// passkey.UpdateDefaultUpdatedAt holds the default value on update for the updated_at field.
 	passkey.UpdateDefaultUpdatedAt = passkeyDescUpdatedAt.UpdateDefault.(func() time.Time)
+	planMixin := schema.Plan{}.Mixin()
+	planMixinHooks0 := planMixin[0].Hooks()
+	plan.Hooks[0] = planMixinHooks0[0]
+	planMixinInters0 := planMixin[0].Interceptors()
+	plan.Interceptors[0] = planMixinInters0[0]
+	planMixinFields0 := planMixin[0].Fields()
+	_ = planMixinFields0
+	planFields := schema.Plan{}.Fields()
+	_ = planFields
+	// planDescCreatedAt is the schema descriptor for created_at field.
+	planDescCreatedAt := planMixinFields0[0].Descriptor()
+	// plan.DefaultCreatedAt holds the default value on creation for the created_at field.
+	plan.DefaultCreatedAt = planDescCreatedAt.Default.(func() time.Time)
+	// planDescUpdatedAt is the schema descriptor for updated_at field.
+	planDescUpdatedAt := planMixinFields0[1].Descriptor()
+	// plan.DefaultUpdatedAt holds the default value on creation for the updated_at field.
+	plan.DefaultUpdatedAt = planDescUpdatedAt.Default.(func() time.Time)
+	// plan.UpdateDefaultUpdatedAt holds the default value on update for the updated_at field.
+	plan.UpdateDefaultUpdatedAt = planDescUpdatedAt.UpdateDefault.(func() time.Time)
+	// planDescIsActive is the schema descriptor for is_active field.
+	planDescIsActive := planFields[3].Descriptor()
+	// plan.DefaultIsActive holds the default value on creation for the is_active field.
+	plan.DefaultIsActive = planDescIsActive.Default.(bool)
+	// planDescSortOrder is the schema descriptor for sort_order field.
+	planDescSortOrder := planFields[4].Descriptor()
+	// plan.DefaultSortOrder holds the default value on creation for the sort_order field.
+	plan.DefaultSortOrder = planDescSortOrder.Default.(int)
+	planperiodMixin := schema.PlanPeriod{}.Mixin()
+	planperiodMixinHooks0 := planperiodMixin[0].Hooks()
+	planperiod.Hooks[0] = planperiodMixinHooks0[0]
+	planperiodMixinInters0 := planperiodMixin[0].Interceptors()
+	planperiod.Interceptors[0] = planperiodMixinInters0[0]
+	planperiodMixinFields0 := planperiodMixin[0].Fields()
+	_ = planperiodMixinFields0
+	planperiodFields := schema.PlanPeriod{}.Fields()
+	_ = planperiodFields
+	// planperiodDescCreatedAt is the schema descriptor for created_at field.
+	planperiodDescCreatedAt := planperiodMixinFields0[0].Descriptor()
+	// planperiod.DefaultCreatedAt holds the default value on creation for the created_at field.
+	planperiod.DefaultCreatedAt = planperiodDescCreatedAt.Default.(func() time.Time)
+	// planperiodDescUpdatedAt is the schema descriptor for updated_at field.
+	planperiodDescUpdatedAt := planperiodMixinFields0[1].Descriptor()
+	// planperiod.DefaultUpdatedAt holds the default value on creation for the updated_at field.
+	planperiod.DefaultUpdatedAt = planperiodDescUpdatedAt.Default.(func() time.Time)
+	// planperiod.UpdateDefaultUpdatedAt holds the default value on update for the updated_at field.
+	planperiod.UpdateDefaultUpdatedAt = planperiodDescUpdatedAt.UpdateDefault.(func() time.Time)
+	// planperiodDescIsActive is the schema descriptor for is_active field.
+	planperiodDescIsActive := planperiodFields[3].Descriptor()
+	// planperiod.DefaultIsActive holds the default value on creation for the is_active field.
+	planperiod.DefaultIsActive = planperiodDescIsActive.Default.(bool)
 	settingMixin := schema.Setting{}.Mixin()
 	settingMixinHooks0 := settingMixin[0].Hooks()
 	setting.Hooks[0] = settingMixinHooks0[0]
