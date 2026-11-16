@@ -1038,6 +1038,9 @@
     "kind_change": "Plan change",
     "activated": "Plan activated.",
     "unavailable": "This plan is no longer available.",
-    "dueOn": "Due on {{date}}"
+    "dueOn": "Due on {{date}}",
+    "colDate": "Date",
+    "colInvoice": "Invoice",
+    "colStatus": "Status"
   }
 }

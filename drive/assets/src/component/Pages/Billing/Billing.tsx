@@ -201,9 +201,9 @@ const Billing = () => {
             <Table size="small" sx={{ width: "100%" }}>
               <TableHead>
                 <TableRow>
-                  <NoWrapCell>{t("billing.dueOn", { date: "" })}</NoWrapCell>
-                  <NoWrapCell>#</NoWrapCell>
-                  <NoWrapCell>{t("billing.status_paid")}</NoWrapCell>
+                  <NoWrapCell>{t("billing.colDate")}</NoWrapCell>
+                  <NoWrapCell>{t("billing.colInvoice")}</NoWrapCell>
+                  <NoWrapCell>{t("billing.colStatus")}</NoWrapCell>
                   <NoWrapCell align="right" />
                 </TableRow>
               </TableHead>
