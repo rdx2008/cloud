@@ -1,0 +1,8 @@
+node_modules
+*.db
+.env
+.superpowers/
+*.exe
+dist
+drive/application/statics/assets.zip
+drive/assets/build
