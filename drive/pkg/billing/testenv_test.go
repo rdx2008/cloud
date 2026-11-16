@@ -4,6 +4,7 @@ import (
 	"context"
 	"fmt"
 	"net/http"
+	"net/url"
 	"path/filepath"
 	"testing"
 	"time"
@@ -61,6 +62,13 @@ type fakeSettings struct {
 
 func (f fakeSettings) Billing(ctx context.Context) *setting.BillingSetting { return &f.billing }
 func (f fakeSettings) DefaultGroup(ctx context.Context) int                { return f.defaultGroup }
+func (f fakeSettings) SiteBasic(ctx context.Context) *setting.SiteBasic {
+	return &setting.SiteBasic{Name: "Drive Teste"}
+}
+func (f fakeSettings) SiteURL(ctx context.Context) *url.URL {
+	u, _ := url.Parse("https://drive.example.com")
+	return u
+}
 
 type sentMail struct{ To, Subject, Body string }
 

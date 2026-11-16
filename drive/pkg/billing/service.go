@@ -69,6 +69,8 @@ type Service interface {
 	Revoke(ctx context.Context, orderID int) error
 	// HandleEvent applies a payment provider notification.
 	HandleEvent(ctx context.Context, ev *payment.Event) error
+	// RunLifecycle issues renewal invoices, expires unpaid ones and downgrades ended plans.
+	RunLifecycle(ctx context.Context) error
 }
 
 type service struct {

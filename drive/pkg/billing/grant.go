@@ -65,5 +65,7 @@ func (s *service) Grant(ctx context.Context, orderID int) error {
 		return err
 	}
 	fireHooks(&activatedHooks, ctx, u.ID, plan.ID)
+	subject, body := s.paidMail(ctx, u.Nick, plan.Name, expires)
+	s.send(ctx, u, subject, body)
 	return nil
 }
