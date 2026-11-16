@@ -99,6 +99,12 @@ func (s *server) Start() error {
 			cred := dep.CredManager()
 			cred.RefreshAll(ctx)
 		})
+		crontab.Register(setting.CronTypeBilling, func(ctx context.Context) {
+			dep := dependency.FromContext(ctx)
+			if err := dep.BillingService(ctx).RunLifecycle(ctx); err != nil {
+				dep.Logger().Warning("Billing lifecycle finished with errors: %s", err)
+			}
+		})
 
 		// Initialize email queue before user traffic starts.
 		_ = s.dep.EmailClient(context.Background())
