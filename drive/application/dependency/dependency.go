@@ -12,6 +12,7 @@ import (
 	"github.com/cloudreve/Cloudreve/v4/ent"
 	"github.com/cloudreve/Cloudreve/v4/inventory"
 	"github.com/cloudreve/Cloudreve/v4/pkg/auth"
+	"github.com/cloudreve/Cloudreve/v4/pkg/billing"
 	"github.com/cloudreve/Cloudreve/v4/pkg/cache"
 	"github.com/cloudreve/Cloudreve/v4/pkg/cluster"
 	"github.com/cloudreve/Cloudreve/v4/pkg/conf"
@@ -24,6 +25,8 @@ import (
 	"github.com/cloudreve/Cloudreve/v4/pkg/hashid"
 	"github.com/cloudreve/Cloudreve/v4/pkg/logging"
 	"github.com/cloudreve/Cloudreve/v4/pkg/mediameta"
+	"github.com/cloudreve/Cloudreve/v4/pkg/payment"
+	"github.com/cloudreve/Cloudreve/v4/pkg/payment/asaas"
 	"github.com/cloudreve/Cloudreve/v4/pkg/queue"
 	"github.com/cloudreve/Cloudreve/v4/pkg/request"
 	"github.com/cloudreve/Cloudreve/v4/pkg/searcher"
@@ -76,6 +79,10 @@ type Dep interface {
 	UserClient() inventory.UserClient
 	// GroupClient Creates a new inventory.GroupClient instance for access DB group store.
 	GroupClient() inventory.GroupClient
+	// PaymentProvider Creates the payment provider configured in the billing settings.
+	PaymentProvider(ctx context.Context) payment.Provider
+	// BillingService Creates the plan and subscription service.
+	BillingService(ctx context.Context) billing.Service
 	// PlanClient Creates a new inventory.PlanClient instance for access DB plan store.
 	PlanClient() inventory.PlanClient
 	// OrderClient Creates a new inventory.OrderClient instance for access DB order store.
@@ -504,6 +511,30 @@ func (d *dependency) UserClient() inventory.UserClient {
 	}
 
 	return inventory.NewUserClient(d.DBClient())
+}
+
+func (d *dependency) PaymentProvider(ctx context.Context) payment.Provider {
+	cfg := d.SettingProvider().Billing(ctx)
+	baseURL := asaas.SandboxURL
+	if cfg.Env == "production" {
+		baseURL = asaas.ProductionURL
+	}
+	return asaas.NewClient(baseURL, cfg.APIKey, cfg.WebhookToken, nil)
+}
+
+func (d *dependency) BillingService(ctx context.Context) billing.Service {
+	return billing.NewService(billing.Deps{
+		Users:    d.UserClient(),
+		Groups:   d.GroupClient(),
+		Plans:    d.PlanClient(),
+		Orders:   d.OrderClient(),
+		Provider: d.PaymentProvider(ctx),
+		Settings: d.SettingProvider(),
+		Mail: func(ctx context.Context, to, subject, body string) error {
+			return d.EmailClient(ctx).Send(ctx, to, subject, body)
+		},
+		Warn: d.Logger().Warning,
+	})
 }
 
 func (d *dependency) PlanClient() inventory.PlanClient {

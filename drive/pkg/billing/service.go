@@ -65,6 +65,10 @@ type Service interface {
 	Checkout(ctx context.Context, u *ent.User, r CheckoutRequest) (*CheckoutResult, error)
 	// Grant applies a paid order to its user. It is idempotent: a second call changes nothing.
 	Grant(ctx context.Context, orderID int) error
+	// Revoke takes back a paid order after a refund or chargeback.
+	Revoke(ctx context.Context, orderID int) error
+	// HandleEvent applies a payment provider notification.
+	HandleEvent(ctx context.Context, ev *payment.Event) error
 }
 
 type service struct {

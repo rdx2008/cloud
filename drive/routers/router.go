@@ -477,6 +477,8 @@ func initMasterRouter(dep dependency.Dep) *gin.Engine {
 		// 回调接口
 		callback := v4.Group("callback")
 		{
+			// Payment provider notifications (authenticated by the webhook token)
+			callback.POST("asaas", controllers.AsaasWebhook)
 			// 远程策略上传回调
 			callback.POST(
 				"remote/:sessionID/:key",

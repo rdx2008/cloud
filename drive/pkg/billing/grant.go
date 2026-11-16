@@ -61,5 +61,9 @@ func (s *service) Grant(ctx context.Context, orderID int) error {
 		_ = inventory.Rollback(tx)
 		return fmt.Errorf("failed to apply plan: %w", err)
 	}
-	return inventory.Commit(tx)
+	if err := inventory.Commit(tx); err != nil {
+		return err
+	}
+	fireHooks(&activatedHooks, ctx, u.ID, plan.ID)
+	return nil
 }
