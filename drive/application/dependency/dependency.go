@@ -76,6 +76,10 @@ type Dep interface {
 	UserClient() inventory.UserClient
 	// GroupClient Creates a new inventory.GroupClient instance for access DB group store.
 	GroupClient() inventory.GroupClient
+	// PlanClient Creates a new inventory.PlanClient instance for access DB plan store.
+	PlanClient() inventory.PlanClient
+	// OrderClient Creates a new inventory.OrderClient instance for access DB order store.
+	OrderClient() inventory.OrderClient
 	// EmailClient Get a singleton email.Driver instance for sending emails.
 	EmailClient(ctx context.Context) email.Driver
 	// GeneralAuth Get a singleton auth.Auth instance for general authentication.
@@ -500,6 +504,14 @@ func (d *dependency) UserClient() inventory.UserClient {
 	}
 
 	return inventory.NewUserClient(d.DBClient())
+}
+
+func (d *dependency) PlanClient() inventory.PlanClient {
+	return inventory.NewPlanClient(d.DBClient())
+}
+
+func (d *dependency) OrderClient() inventory.OrderClient {
+	return inventory.NewOrderClient(d.DBClient(), d.ConfigProvider().Database().Type)
 }
 
 func (d *dependency) GroupClient() inventory.GroupClient {
