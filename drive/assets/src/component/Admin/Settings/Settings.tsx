@@ -27,6 +27,7 @@ import ServerSetting from "./Server/ServerSetting.tsx";
 import SettingsWrapper from "./SettingWrapper.tsx";
 import SiteInformation from "./SiteInformation/SiteInformation.tsx";
 import UserSession from "./UserSession/UserSession.tsx";
+import { BillingSettingKeys } from "./VAS/PaymentProviders.tsx";
 import VAS from "./VAS/VAS.tsx";
 
 export const StyledInputAdornment = styled(InputAdornment)(({ theme }) => ({
@@ -276,7 +277,7 @@ const Settings = () => {
                 </SettingsWrapper>
               )}
               {tab === SettingsPageTab.VAS && (
-                <SettingsWrapper settings={[]}>
+                <SettingsWrapper settings={BillingSettingKeys}>
                   <VAS />
                 </SettingsWrapper>
               )}

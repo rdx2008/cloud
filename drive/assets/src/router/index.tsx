@@ -156,6 +156,13 @@ export const router = createBrowserRouter([
                 },
               },
               {
+                path: "payment",
+                async lazy() {
+                  let { OrderList } = await import("../component/Admin/AdminBundle.tsx");
+                  return { Component: OrderList };
+                },
+              },
+              {
                 path: "node",
                 async lazy() {
                   let { NodeSetting } = await import("../component/Admin/AdminBundle.tsx");
@@ -253,6 +260,13 @@ export const router = createBrowserRouter([
             async lazy() {
               let { Setting } = await import("../component/Pages/Pages");
               return { Component: Setting };
+            },
+          },
+          {
+            path: "/billing",
+            async lazy() {
+              let { Billing } = await import("../component/Pages/Pages");
+              return { Component: Billing };
             },
           },
           {

@@ -78,6 +78,12 @@ const TaskNavigationItem: NavigationItem = {
   path: "/tasks",
 };
 
+const BillingNavigationItem: NavigationItem = {
+  label: "billing.title",
+  icon: [PaymentFilled, Payment],
+  path: "/billing",
+};
+
 const RemoteDownloadNavigationItem: NavigationItem = {
   label: "navbar.remoteDownload",
   icon: [CloudDownload, CloudDownloadOutlined],
@@ -211,7 +217,6 @@ AdminNavigationItems = [
     label: "dashboard:vas.orders",
     icon: [PaymentFilled, Payment],
     path: "/admin/payment",
-    pro: true,
   },
   {
     label: "dashboard:nav.events",
@@ -278,6 +283,7 @@ const PageNavigation = () => {
             ))}
             {connectEnabled && <SideNavItemComponent item={ConnectNavigationItem} />}
             <SideNavItemComponent item={TaskNavigationItem} />
+            {shopNavEnabled && <SideNavItemComponent item={BillingNavigationItem} />}
             {remoteDownloadEnabled && <SideNavItemComponent item={RemoteDownloadNavigationItem} />}
           </>
         </Box>
