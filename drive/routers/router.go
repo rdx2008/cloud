@@ -17,6 +17,7 @@ import (
 	"github.com/cloudreve/Cloudreve/v4/routers/controllers"
 	adminsvc "github.com/cloudreve/Cloudreve/v4/service/admin"
 	"github.com/cloudreve/Cloudreve/v4/service/basic"
+	billingsvc "github.com/cloudreve/Cloudreve/v4/service/billing"
 	"github.com/cloudreve/Cloudreve/v4/service/explorer"
 	"github.com/cloudreve/Cloudreve/v4/service/node"
 	"github.com/cloudreve/Cloudreve/v4/service/oauth"
@@ -932,6 +933,40 @@ func initMasterRouter(dep dependency.Dep) *gin.Engine {
 					)
 				}
 
+				// Plans, orders and payment provider
+				billing := admin.Group("billing")
+				{
+					billing.POST("plan/list", controllers.AdminListPlans)
+					billing.POST("plan",
+						middleware.RequiredScopes(types.ScopeAdminWrite),
+						controllers.FromJSON[adminsvc.UpsertPlanService](adminsvc.UpsertPlanParamCtx{}),
+						controllers.AdminUpsertPlan,
+					)
+					billing.DELETE("plan/:id",
+						middleware.RequiredScopes(types.ScopeAdminWrite),
+						controllers.FromUri[adminsvc.DeletePlanService](adminsvc.DeletePlanParamCtx{}),
+						controllers.AdminDeletePlan,
+					)
+					billing.POST("order/list",
+						controllers.FromJSON[adminsvc.ListOrdersService](adminsvc.ListOrdersParamCtx{}),
+						controllers.AdminListOrders,
+					)
+					billing.POST("order/:id/mark-paid",
+						middleware.RequiredScopes(types.ScopeAdminWrite),
+						controllers.FromUri[adminsvc.OrderActionService](adminsvc.OrderActionParamCtx{}),
+						controllers.AdminOrderMarkPaid,
+					)
+					billing.POST("order/:id/cancel",
+						middleware.RequiredScopes(types.ScopeAdminWrite),
+						controllers.FromUri[adminsvc.OrderActionService](adminsvc.OrderActionParamCtx{}),
+						controllers.AdminOrderCancel,
+					)
+					billing.POST("test",
+						middleware.RequiredScopes(types.ScopeAdminWrite),
+						controllers.AdminPingPayment,
+					)
+				}
+
 				tool := admin.Group("tool")
 				{
 					tool.GET("wopi",
@@ -1242,6 +1277,24 @@ func initMasterRouter(dep dependency.Dep) *gin.Engine {
 						controllers.AdminBatchDeleteShare,
 					)
 				}
+			}
+
+			// Plans and checkout for the logged-in user
+			billing := auth.Group("billing")
+			{
+				billing.GET("plans", middleware.RequiredScopes(types.ScopeUserInfoRead), controllers.BillingPlans)
+				billing.GET("me", middleware.RequiredScopes(types.ScopeUserInfoRead), controllers.BillingMe)
+				billing.GET("orders", middleware.RequiredScopes(types.ScopeUserInfoRead), controllers.BillingOrders)
+				billing.POST("quote",
+					middleware.RequiredScopes(types.ScopeUserInfoRead),
+					controllers.FromJSON[billingsvc.QuoteService](billingsvc.QuoteParamCtx{}),
+					controllers.BillingQuote,
+				)
+				billing.POST("checkout",
+					middleware.RequiredScopes(types.ScopeUserInfoWrite),
+					controllers.FromJSON[billingsvc.CheckoutService](billingsvc.CheckoutParamCtx{}),
+					controllers.BillingCheckout,
+				)
 			}
 
 			// 用户
