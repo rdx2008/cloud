@@ -40,10 +40,18 @@ func canCancel(s order.Status) bool {
 	return s == order.StatusPending
 }
 
+// pageIndex converts the 1-based page the admin UI sends to the 0-based index the clients use.
+func pageIndex(page int) int {
+	if page < 1 {
+		return 0
+	}
+	return page - 1
+}
+
 func (s *ListOrdersService) List(c *gin.Context) (*ListOrdersResponse, error) {
 	dep := dependency.FromContext(c)
 	res, err := dep.OrderClient().List(c, &inventory.ListOrderParameters{
-		PaginationArgs: &inventory.PaginationArgs{Page: s.Page, PageSize: s.PageSize},
+		PaginationArgs: &inventory.PaginationArgs{Page: pageIndex(s.Page), PageSize: s.PageSize},
 		Status:         order.Status(s.Status),
 		UserID:         s.UserID,
 	})

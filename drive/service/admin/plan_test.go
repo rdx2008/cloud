@@ -82,3 +82,10 @@ func TestOrderActionRules(t *testing.T) {
 		require.False(t, canCancel(st), st)
 	}
 }
+
+func TestOrderListPageIndexIsOneBased(t *testing.T) {
+	require.Equal(t, 0, pageIndex(0), "sem página vale a primeira")
+	require.Equal(t, 0, pageIndex(1))
+	require.Equal(t, 2, pageIndex(3))
+	require.Equal(t, 0, pageIndex(-5))
+}
