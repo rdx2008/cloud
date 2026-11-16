@@ -55,3 +55,11 @@ func (c *userClient) ListPlanExpiredBefore(ctx context.Context, t time.Time) ([]
 		Where(user.PlanExpiresAtNotNil(), user.PlanExpiresAtLT(t)).
 		All(ctx)
 }
+
+func (c *userClient) SetBilling(ctx context.Context, uid int, taxID, phone, customerID string) (*ent.User, error) {
+	return c.client.User.UpdateOneID(uid).
+		SetTaxID(taxID).
+		SetPhone(phone).
+		SetAsaasCustomerID(customerID).
+		Save(ctx)
+}

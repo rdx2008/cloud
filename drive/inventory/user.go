@@ -108,6 +108,8 @@ type (
 		Delete(ctx context.Context, uid int) error
 		// CalculateStorage calculate user's storage from scratch and update user's storage.
 		CalculateStorage(ctx context.Context, uid int) (int64, error)
+		// SetBilling stores the buyer's tax id, phone and payment provider customer id.
+		SetBilling(ctx context.Context, uid int, taxID, phone, customerID string) (*ent.User, error)
 		// SetPlan changes the user's paid plan state and, optionally, group.
 		SetPlan(ctx context.Context, uid int, a SetPlanArgs) (*ent.User, error)
 		// ListPlanExpiringBetween lists users whose plan expires within [from, to]. Users without expiry are never listed.
